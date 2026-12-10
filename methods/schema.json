@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Verified paper audit method library",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "methods"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "methods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "paper",
+          "title",
+          "topic",
+          "keywords",
+          "source",
+          "examples"
+        ],
+        "properties": {
+          "paper": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topic": {
+            "enum": [
+              "seq",
+              "code",
+              "graph",
+              "nt",
+              "alg",
+              "other"
+            ]
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "source": {
+            "type": "string"
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "status",
+                "severity",
+                "technique",
+                "boundary",
+                "counterexample",
+                "procedure"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "enum": [
+                    "pass",
+                    "fail"
+                  ]
+                },
+                "severity": {
+                  "enum": [
+                    "无",
+                    "实质性",
+                    "笔误",
+                    "轻微"
+                  ]
+                },
+                "technique": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "boundary": {
+                  "type": "string"
+                },
+                "counterexample": {
+                  "type": "string"
+                },
+                "procedure": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "minItems": 1
+          }
+        }
+      }
+    }
+  }
+}

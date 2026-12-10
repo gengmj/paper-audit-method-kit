@@ -1,0 +1,1716 @@
+{
+  "version": 1,
+  "methods": [
+    {
+      "paper": "1001.0472",
+      "title": "Properties of chains of prime ideals in an amalgamated algebra along an ideal",
+      "topic": "nt",
+      "keywords": [
+        "algebra",
+        "along",
+        "amalgamated",
+        "chains",
+        "ideal",
+        "ideals",
+        "prime",
+        "properties"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/805",
+      "examples": [
+        {
+          "label": "Proposition 2.5",
+          "status": "pass",
+          "severity": "无",
+          "technique": "13 个有限环实例：论文示例 K^3→K^2（K=F₂）以及 12 个 Z/m→Z/n 约化映射实例（n|m，m∈{4,6,8,9,12}；J 取多个理想）。",
+          "procedure": "从小有限环的运算表独立枚举真理想，按素性定义筛选，再与论文分类逐项比较。",
+          "boundary": "先按论文给出的 K^3→K^2 投影示例（取有限域 F₂，J={0}×F₂）测试；逐一直接枚举加法子群，再按理想与素理想定义计算 A、B 和 A⋈^fJ 的真素谱，与论文分类及极大理想刻画比较。所测并非全部边界退化情形，结论仅限这些有限实例。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1001.1311",
+      "title": "On the Makar-Limanov, Derksen invariants, and finite automorphism groups of algebraic varieties",
+      "topic": "nt",
+      "keywords": [
+        "algebraic",
+        "automorphism",
+        "cubic",
+        "derksen",
+        "groups",
+        "invariants",
+        "koras",
+        "makar-limanov",
+        "russell",
+        "varieties"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/878",
+      "examples": [
+        {
+          "label": "Corollary 1.6",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "20 条非奇异 Weierstrass 三次曲线 y^2=x^3+ax+b（判别式均非零，特征零）；每条取 G 为椭圆曲线群、H 为平凡子群。",
+          "procedure": "不是退化情形：所用判别式为非零的光滑椭圆曲线，维数为 1，且平凡子群是约化子群。椭圆曲线是连通代数群，因完备性不存在非平凡到 G_m 的群特征，因此满足原文未加‘线性’限定的假设。按原文明确区分‘代数群’和‘线性代数群’的用语，不能排除此例。其 k[E]=k，所以 ML(E)=k，Makar-Limanov 部分并未…",
+          "boundary": "不是退化情形：所用判别式为非零的光滑椭圆曲线，维数为 1，且平凡子群是约化子群。椭圆曲线是连通代数群，因完备性不存在非平凡到 G_m 的群特征，因此满足原文未加‘线性’限定的假设。按原文明确区分‘代数群’和‘线性代数群’的用语，不能排除此例。其 k[E]=k，所以 ML(E)=k，Makar-Limanov 部分并未失败。证明所引商空间仿射性结论适用于线性代数群；补上‘线性’即可修复，故判断为遗漏假设的笔误。脚本对20个非奇异实例检查判别式，并用完备正维簇非仿射这一标准性质复核反例。",
+          "counterexample": "脚本输出 a=-1, b=0, discriminant=64, dimension=1, H_order=1：G/H 是完备正维椭圆曲线，因而非仿射；ML(G/H)=k 这一部分成立，失败的仅是仿射性结论。"
+        },
+        {
+          "label": "Koras–Russell cubic example (Section 1.2)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "取文中权重 (6,-6,3,2)；t=1,...,20，并对每个 t 检查两组整数坐标，合计40次代入。",
+          "procedure": "直接按文中给出的作用权重和方程复核；x1、x1^2x2、x3^2、x4^3 的权重逐项均为6，因而定义方程的零点集稳定。测试参数 t 均非零，特征零默认条件满足；通过项与论文自己的 Koras–Russell 例子一致。",
+          "boundary": "直接按文中给出的作用权重和方程复核；x1、x1^2x2、x3^2、x4^3 的权重逐项均为6，因而定义方程的零点集稳定。测试参数 t 均非零，特征零默认条件满足；通过项与论文自己的 Koras–Russell 例子一致。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1001.3587",
+      "title": "Divergence and quasimorphisms of right-angled Artin groups",
+      "topic": "nt",
+      "keywords": [
+        "artin",
+        "before",
+        "convention",
+        "cyclic",
+        "divergence",
+        "groups",
+        "quasimorphisms",
+        "reduction",
+        "right-angled"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/903",
+      "examples": [
+        {
+          "label": "Section 5, cyclic reduction convention before Lemma 5.1",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "21 个实例：论文 Example 2.1 的两个不相连边图、3 顶点连通路径图，以及无边图 rank=2..20；均取一对不相邻顶点 a,b 并比较 ab 与 ba。",
+          "procedure": "不是退化情形：使用论文 Example 2.1 的有限简单图，rank=4，两个生成元互不交换；另测了连通路径及 rank=2..20 的无边图。按论文给出的 shuffle 判据，ab 与 ba 都循环约化；由于 a,b 不相邻，它们是自由子群中的不同约化词。二者确实共轭，故不存在能使‘元素唯一’成立的合理读法。若…",
+          "boundary": "不是退化情形：使用论文 Example 2.1 的有限简单图，rank=4，两个生成元互不交换；另测了连通路径及 rank=2..20 的无边图。按论文给出的 shuffle 判据，ab 与 ba 都循环约化；由于 a,b 不相邻，它们是自由子群中的不同约化词。二者确实共轭，故不存在能使‘元素唯一’成立的合理读法。若将该处改读为‘任选一个循环约化共轭元’，后文用法可成立；这是明显的措辞笔误，不影响主定理。脚本已在论文自己的 Example 2.1 图上先行验证。",
+          "counterexample": "论文 Example 2.1 的图（两个不相连边，rank=4），取 x0 与 x2：g=x0*x2，h=x2*x0。脚本打印 x0^-1*g*x0=h，且二者均循环约化、互异，因此 g 有不止一个循环约化共轭元。"
+        }
+      ]
+    },
+    {
+      "paper": "1002.2208",
+      "title": "Linear forms and higher-degree uniformity for functions on F_p^n",
+      "topic": "other",
+      "keywords": [
+        "forms",
+        "functions",
+        "higher-degree",
+        "linear",
+        "uniformity"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/885",
+      "examples": [
+        {
+          "label": "Lemma 2.4",
+          "status": "pass",
+          "severity": "无",
+          "technique": "22 个实例：p∈{3,5,7}、n=1、d∈{2,3,4}（每组3种低次/最高次系数组合，且 p>d）；另穷举论文给出的 π_s(x)=Σ_i x_i^s（p=3,n=2,s=2）实例。",
+          "procedure": "在最小允许阶数按定义展开，两边按同一基排序并逐系数比较，记录首个差异。",
+          "boundary": "未出现 fail。参数均满足 p>d；另以论文第7节给出的 π_s(x)=Σ_i x_i^s 作为具体实例复核。有限域运算、差分符号及各变量加法性均直接逐项枚举。",
+          "counterexample": ""
+        },
+        {
+          "label": "Lemma 3.2",
+          "status": "pass",
+          "severity": "无",
+          "technique": "21 个实例：p∈{3,5,7,11}，d∈{2,3,4} 且 p>d；对每组 (p,d) 测试两个非零最高次系数/低次系数组合（n=1），并穷举论文例子 π_2(x)=Σ_i x_i^2（p=3,n=2）。",
+          "procedure": "在最小允许阶数按定义展开，两边按同一基排序并逐系数比较，记录首个差异。",
+          "boundary": "未出现 fail。所有实例均为素数域且 p>d；将定义 r=-log_p E_h ω^{κ(h)} 代入后，脚本以等价式 |E_xω^{π(x)}|^{2^{d-1}}≤E_hω^{κ(h)} 直接核验，避免数值计算对数导致的读法误差，并包含论文第7节的 π_s 示例。",
+          "counterexample": ""
+        },
+        {
+          "label": "Lemma 5.2",
+          "status": "pass",
+          "severity": "无",
+          "technique": "22 个实例：22 个 p,s,t∈{(3,1,2),(5,1,2),(5,2,3),(5,2,4),(7,1,3),(7,2,4),(7,3,5)} 条件下的二维线性形式系统；系数与系统通过固定随机种子生成，并以 F_p^2 上函数值矩阵的精确模 p 秩检验。另检验论文引言中的算术级数形式 x,x+y,x+2y 在 F_5 上的 s=2,t=3 情形。",
+          "procedure": "在最小允许阶数按定义展开，两边按同一基排序并逐系数比较，记录首个差异。",
+          "boundary": "未出现 fail。全部满足 p>s 且 s≤t<p；独立性按论文定义作为 F_p^2→F_p 上幂函数的线性独立性直接计算，使用模素数高斯消元。额外复核论文引言的算术级数线性形式例子。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1002.4377",
+      "title": "Regularity partitions and the topology of graphons",
+      "topic": "graph",
+      "keywords": [
+        "graphons",
+        "partitions",
+        "regularity",
+        "topology"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/894",
+      "examples": [
+        {
+          "label": "Lemma 3.6(a)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "21 个有限均匀概率空间步图on：先测论文 Example 2 的三点度量图on，再测 n∈{3,4,5,6}、seed∈{0,1,2,3,4}；F 为长度 2 的路径，S 为两个端点，并穷举 x,x'。",
+          "procedure": "按预备知识中的 t_S 积分定义及 r_W 的行 L1 距离直接枚举；先对论文 Example 2 的三点度量图on复现检查，再测试 20 个对称 [0,1] 值步图on。所有有限求和均按均匀概率测度归一化，未发现违反不等式的实例。",
+          "boundary": "按预备知识中的 t_S 积分定义及 r_W 的行 L1 距离直接枚举；先对论文 Example 2 的三点度量图on复现检查，再测试 20 个对称 [0,1] 值步图on。所有有限求和均按均匀概率测度归一化，未发现违反不等式的实例。",
+          "counterexample": ""
+        },
+        {
+          "label": "Theorem 5.3(a)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "21 个有限均匀概率空间步图on：先测论文 Example 2 的三点度量图on，再测 n∈{3,4,5,6}、seed∈{0,1,2,3,4}；对 ε∈{0.1,0.25,0.5} 穷举所有非空中心子集，筛选 average ε-net，并精确枚举 cut norm。",
+          "procedure": "相似度严格按 r_{W∘W} 定义计算，Voronoi 平局按中心顺序确定；有限等权步图on的 cut norm 对所有原子子集精确枚举。首先包含并运行论文 Example 2，所有接受检验的 net 均满足 8√ε 上界。该枚举是有限实例复核，不单独构成对一般图on的证明。",
+          "boundary": "相似度严格按 r_{W∘W} 定义计算，Voronoi 平局按中心顺序确定；有限等权步图on的 cut norm 对所有原子子集精确枚举。首先包含并运行论文 Example 2，所有接受检验的 net 均满足 8√ε 上界。该枚举是有限实例复核，不单独构成对一般图on的证明。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1004.1083",
+      "title": "The asymptotic growth of torsion homology for arithmetic groups",
+      "topic": "nt",
+      "keywords": [
+        "arithmetic",
+        "asymptotic",
+        "groups",
+        "growth",
+        "homology",
+        "torsion"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/813",
+      "examples": [
+        {
+          "label": "Equation (2.4.1)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "20 个实例：A 为 2×2 单块或 4×4 两块对角矩阵；每块为 [[0,-1],[1,t]]，单块 t=3,…,8，双块参数为 combinations_with_replacement({3,4,5,6,7,8},2) 的前 14 项。",
+          "procedure": "从小实例直接构造矩阵，按原文重数和归一化约定核对特征多项式或谱。",
+          "boundary": "先用原文的 S^1 局部系统例子核验（首个参数 t=3）；全部矩阵在 SL_n(ℤ)，其 2×2 块有两个不同实特征值且特征值 1 不出现，故满足半单和非平凡条件。余核阶数通过 adj(1−A) 在模 |det(1−A)| 下生成的有限像独立枚举，未仅重复比较行列式公式。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1005.5578",
+      "title": "The density of discriminants of quintic rings and fields",
+      "topic": "nt",
+      "keywords": [
+        "archimedean",
+        "conjugacy-class",
+        "density",
+        "discriminants",
+        "factor",
+        "fields",
+        "introduction",
+        "quintic",
+        "ratio",
+        "rings"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/803",
+      "examples": [
+        {
+          "label": "Equation (2), archimedean factor",
+          "status": "pass",
+          "severity": "无",
+          "technique": "r+2s=5 的三个实 étale 签名 (r,s)∈{(1,2),(3,1),(5,0)}",
+          "procedure": "按原文列出的 R^r×C^s 实 étale 代数定义枚举 r+2s=5 的全部情况；脚本复现论文自己的三个自同构群阶和 β∞=13/120。",
+          "boundary": "按原文列出的 R^r×C^s 实 étale 代数定义枚举 r+2s=5 的全部情况；脚本复现论文自己的三个自同构群阶和 β∞=13/120。",
+          "counterexample": ""
+        },
+        {
+          "label": "Introduction, S5 conjugacy-class ratio",
+          "status": "pass",
+          "severity": "无",
+          "technique": "原文列出的 7 种 S5 循环类型；枚举 S5 的全部 120 个置换",
+          "procedure": "脚本显式枚举置换并按循环分解统计各共轭类，独立复核比例向量。此项仅核对共轭类大小的组合断言，不把有限群枚举当作对数域渐近密度证明。",
+          "boundary": "脚本显式枚举置换并按循环分解统计各共轭类，独立复核比例向量。此项仅核对共轭类大小的组合断言，不把有限群枚举当作对数域渐近密度证明。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1005.5687",
+      "title": "Rank rigidity for CAT(0) cube complexes",
+      "topic": "other",
+      "keywords": [
+        "cat",
+        "complexes",
+        "cube",
+        "rank",
+        "rigidity"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/780",
+      "examples": [
+        {
+          "label": "Lemma 2.1",
+          "status": "pass",
+          "severity": "无",
+          "technique": "边长取整数的矩形立方格中 d=1,2,3,4 且 k=1,2,3,4；每个(d,k)取跨越 d(k−1)+1 个超平面的所有单调测地线端点坐标类型，共 16 组参数，检查每组的全部坐标组成。",
+          "procedure": "论文没有提供 Lemma 2.1 的专门数值例子；脚本独立检验了有限矩形格中的单调测地线路径类型。格子中同一坐标方向的超平面彼此不交且对应嵌套半空间，真值由坐标方向计数直接枚举。此项只验证所列实例和一个充分阈值，不将有限样例误当成对任意 CAT(0) 立方复形的一般证明。",
+          "boundary": "论文没有提供 Lemma 2.1 的专门数值例子；脚本独立检验了有限矩形格中的单调测地线路径类型。格子中同一坐标方向的超平面彼此不交且对应嵌套半空间，真值由坐标方向计数直接枚举。此项只验证所列实例和一个充分阈值，不将有限样例误当成对任意 CAT(0) 立方复形的一般证明。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1008.1946",
+      "title": "The large deviation principle for the Erdős-Rényi random graph",
+      "topic": "graph",
+      "keywords": [
+        "deviation",
+        "erd",
+        "graph",
+        "large",
+        "nyi",
+        "principle",
+        "random",
+        "s-r",
+        "同一有限",
+        "断言亦见"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/777",
+      "examples": [
+        {
+          "label": "Theorem 3.1（同一有限 n 断言亦见 Theorem 4.1）",
+          "status": "fail",
+          "severity": "轻微",
+          "technique": "n=3；9 组满足 p∈{1/5,1/4,1/3}、t∈{1/40,1/30,1/28} 且 p^3/6<t<1/6 的参数；脚本对每组穷举全部 3 顶点简单图。",
+          "procedure": "不是退化参数：p=1/5 属于 (0,1)，t=1/40 严格位于 (p^3/6,1/6)，且 epsilon>0；定理 3.1 的闭集假设对 F={T≥t} 由论文命题 4.2 的连续性及严格正的尾部速率满足。按论文定义穷举 3 顶点图，尾部事件只含 K3；其图子密度按有限图归一化为 T(K3)=三角形数/n^3=…",
+          "boundary": "不是退化参数：p=1/5 属于 (0,1)，t=1/40 严格位于 (p^3/6,1/6)，且 epsilon>0；定理 3.1 的闭集假设对 F={T≥t} 由论文命题 4.2 的连续性及严格正的尾部速率满足。按论文定义穷举 3 顶点图，尾部事件只含 K3；其图子密度按有限图归一化为 T(K3)=三角形数/n^3=1/27，而命题 4.2(iii) 给出所有极小元 T=t。标准三角形计数界 |T(f)-T(g)|≤d□(f,g)/2 给出代码打印的距离下界，因此条件概率为 1，与任意正 C 所要求的严格小于 1 矛盾。该矛盾只针对“每个 n”的有限样本量词；将其改为充分大的 n 后，LDP…",
+          "counterexample": "counterexample: n=3, p=1/5, t=1/40, epsilon=13/1080, event_graphs=1, T(K3)=1/27, T(optimizer)=1/40, distance_lower_bound=13/540, conditional_probability=1 > exp(-9*C) for every C>0"
+        }
+      ]
+    },
+    {
+      "paper": "1009.1540",
+      "title": "A metric Kan-Thurston theorem",
+      "topic": "other",
+      "keywords": [
+        "after",
+        "barycentres",
+        "between",
+        "boundary",
+        "distance",
+        "faces",
+        "kan-thurston",
+        "metric",
+        "n-simplex",
+        "top-dimensional"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/815",
+      "examples": [
+        {
+          "label": "Remark A.5 (after Proposition A.4): Distance between barycentres of top-dimensional faces of boundary of n-simplex",
+          "status": "pass",
+          "severity": "无",
+          "technique": "n ∈ {3,4,...,20}；逐一测试每个 n 中所有不同 facet 的重心对；另检验 n=3 的论文单形例及 n=10 的空总交见证。",
+          "procedure": "按附录 A 的单位球面全右度量实现：每个 facet 重心是 n 个标准基向量之和除以 √n，任意两个不同 facet 重心的内积为 (n−1)/n，球面距离因此为 arccos(1−1/n)。‘faces do not intersect’按 Proposition 的结论理解为整族 facets 的总交为空；它们…",
+          "boundary": "按附录 A 的单位球面全右度量实现：每个 facet 重心是 n 个标准基向量之和除以 √n，任意两个不同 facet 重心的内积为 (n−1)/n，球面距离因此为 arccos(1−1/n)。‘faces do not intersect’按 Proposition 的结论理解为整族 facets 的总交为空；它们并非两两不交。脚本也检验了该区分：n=10 时总交为空，边界上一个 facet 重心到每个 facet 的最大距离为 0.3217505543966423 ≤ 1/3。交叉复核给定的 label 与 v3 编号不一致：同一段文字在所核 v3 HTML 中标为 Remark A.8…",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1011.3699",
+      "title": "Valuations and asymptotic invariants for sequences of ideals",
+      "topic": "seq",
+      "keywords": [
+        "asymptotic",
+        "divisorial",
+        "ideals",
+        "invariants",
+        "rem",
+        "sequences",
+        "valuations"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/775",
+      "examples": [
+        {
+          "label": "Example (rem_divisorial)",
+          "status": "fail",
+          "severity": "轻微",
+          "technique": "正整数权重 (a,b)∈{1,...,20}²，且 m=1,...,20；重点反例为 (a,b)=(2,1)。",
+          "procedure": "(2,1) 是严格正的单项式赋值权重，非退化且满足第8节全部条件；P 与理想 a_m=(x^u | u∈Z_{>=0}^2∩mP) 均按原文定义。对该权重，约束等价于 (i+m)j≥m²；有限指数对穷举和压缩枚举两种实现均给出每个 m 的值为 1，连续支撑函数在 P 上的目标为 2x+1/(x+1)，其在 x≥0 上…",
+          "boundary": "(2,1) 是严格正的单项式赋值权重，非退化且满足第8节全部条件；P 与理想 a_m=(x^u | u∈Z_{>=0}^2∩mP) 均按原文定义。对该权重，约束等价于 (i+m)j≥m²；有限指数对穷举和压缩枚举两种实现均给出每个 m 的值为 1，连续支撑函数在 P 上的目标为 2x+1/(x+1)，其在 x≥0 上的最小值为 1。脚本还先复现了论文同一例子声称的 Arnold multiplicity 0.618033988749895。文中公式缺少 a≥b 时的边界分支 b；错误只在具体例子的赋值值公式，建议按分段公式修正，不影响主定理。",
+          "counterexample": "脚本输出：a=2 b=1 paper=0.828427124746190 enumeration_limit=1.000000000000000；独立的 m=1,...,20 枚举值均为 1.0。"
+        }
+      ]
+    },
+    {
+      "paper": "1011.4310",
+      "title": "Combinatorial theorems in sparse random sets",
+      "topic": "graph",
+      "keywords": [
+        "combinatorial",
+        "introduction",
+        "random",
+        "relativeschur",
+        "sets",
+        "sparse",
+        "theorems",
+        "固定坐标度数",
+        "的计算",
+        "的证明",
+        "端点唯一性",
+        "素数模数中的"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/783",
+      "examples": [
+        {
+          "label": "Theorem RelativeSchur 的证明（固定坐标度数）",
+          "status": "fail",
+          "severity": "轻微",
+          "technique": "n=7 的全部 6 个非零 a，以及 n=8 的 a=1,2,3,4，共 10 个 (n,a) 实例；n=7 是素数模数校准例。",
+          "procedure": "反例不是零元素或重复项导致的退化：a=4 非零，枚举仅计入三个坐标互异且非零的有序 Schur 三元组。论文此前只在另一段 AP 论证中明确要求 n 为素数；Schur 段未作此限制，且随后还使用 Z_{2n}。按位置区分 x,y,x+y（S_i 的自然读法）时结论失败；若把三元组读成无序集合，则 S_i(a) 的位…",
+          "boundary": "反例不是零元素或重复项导致的退化：a=4 非零，枚举仅计入三个坐标互异且非零的有序 Schur 三元组。论文此前只在另一段 AP 论证中明确要求 n 为素数；Schur 段未作此限制，且随后还使用 Z_{2n}。按位置区分 x,y,x+y（S_i 的自然读法）时结论失败；若把三元组读成无序集合，则 S_i(a) 的位置下标本身无定义，不能支持原句。限制到奇素数可修复该计数，但这是缺失的条件而非证明中的另一条公式。该缺陷限于 Schur 应用中固定坐标齐次性的论证，不构成稀疏 Schur 主定理本身的反例。此处未提供该度数断言的具体数值例；脚本先检查素数模数的校准情形 n=7，并用直接枚举和独…",
+          "counterexample": "n=8, a=4：论文公式给出 5，暴力枚举得到 6，独立排除计数也得到 6。"
+        },
+        {
+          "label": "Introduction, m_2(K_t) 的计算",
+          "status": "pass",
+          "severity": "无",
+          "technique": "t=3,4,...,20，共 18 个实例（并复核论文点名的 K_6）。",
+          "procedure": "按 m_2(H)=max_{K⊆H,v_K≥3}(e_K−1)/(v_K−2) 逐一遍历顶点数与可能边数；固定顶点数时最大比值由完全子图取得。脚本标准库 Fraction 精确计算，K_6 得到 7/2，与原式一致。",
+          "boundary": "按 m_2(H)=max_{K⊆H,v_K≥3}(e_K−1)/(v_K−2) 逐一遍历顶点数与可能边数；固定顶点数时最大比值由完全子图取得。脚本标准库 Fraction 精确计算，K_6 得到 7/2，与原式一致。",
+          "counterexample": ""
+        },
+        {
+          "label": "Introduction, 素数模数中的 AP 端点唯一性",
+          "status": "pass",
+          "severity": "无",
+          "technique": "k=4；素数 n∈{5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61}，逐一枚举全部 (x,y)。",
+          "procedure": "原文紧邻上下文明确采用素数 n；测试 n>k−1，故 k−1 可逆。差分 d=0 保留，因此 x=y 的退化 AP 也按原定义计入。",
+          "boundary": "原文紧邻上下文明确采用素数 n；测试 n>k−1，故 k−1 可逆。差分 d=0 保留，因此 x=y 的退化 AP 也按原定义计入。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1104.0531",
+      "title": "Cluster structures on quantum coordinate rings",
+      "topic": "nt",
+      "keywords": [
+        "cluster",
+        "coordinate",
+        "examplea3",
+        "label",
+        "quantum",
+        "rings",
+        "structures"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/832",
+      "examples": [
+        {
+          "label": "§12.2 Example A3 (label exampleA3)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "论文给出的A3、w0和(i6,...,i1)=(1,2,3,1,2,1)；枚举3^6个长度6字，并核对A3最长元的全部16条约化表达式。",
+          "procedure": "已按原文的下标顺序先将(i6,...,i1)反转为(i1,...,i6)，并按根公式从右向左作用反射；论文自己的A3示例复现成功。A3及最长元均满足所用条件，未发现由退化情形或索引约定导致的偏差。",
+          "boundary": "已按原文的下标顺序先将(i6,...,i1)反转为(i1,...,i6)，并按根公式从右向左作用反射；论文自己的A3示例复现成功。A3及最长元均满足所用条件，未发现由退化情形或索引约定导致的偏差。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1104.1891",
+      "title": "Asymptotic representations and Drinfeld rational fractions",
+      "topic": "other",
+      "keywords": [
+        "asymptotic",
+        "case",
+        "drinfeld",
+        "fractions",
+        "module",
+        "normalized",
+        "qq-character",
+        "rational",
+        "representations"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/864",
+      "examples": [
+        {
+          "label": "Lemma 4.1 (sl₂ case)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "q∈{2,3,5}；输入基指标 j=0,…,20（Serre 关系作用后最高到 j=23）",
+          "procedure": "使用第4.1节论文自己的 sl₂ 显式构造；q=2,3,5 满足全局 q 非单位根及本节 |q|>1 条件。按文中 e₀、e₁、k₀、k₁ 的作用式以精确有理数核验权关系、两条仿射 sl₂ Serre 关系、最高向量与生成数据；这是有限指标范围的自查，不把有限检查冒充为无限维定理的证明。",
+          "boundary": "使用第4.1节论文自己的 sl₂ 显式构造；q=2,3,5 满足全局 q 非单位根及本节 |q|>1 条件。按文中 e₀、e₁、k₀、k₁ 的作用式以精确有理数核验权关系、两条仿射 sl₂ Serre 关系、最高向量与生成数据；这是有限指标范围的自查，不把有限检查冒充为无限维定理的证明。",
+          "counterexample": ""
+        },
+        {
+          "label": "Section 4.1 (normalized qq-character of the sl₂ KR module)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "k∈{3,…,20}；q∈{2,3,5}（第4节条件 |q|>1）",
+          "procedure": "这是论文第4.1节给出的 sl₂ 自带例子；下标从 0 开始，长度为 t 的项按原式含 A₁,₁⁻¹ 至 A₁,q⁻²⁽ᵗ⁻¹⁾⁻¹。q=2,3,5 的谱参数彼此不同；脚本将单项式作为形式参数元组枚举，并与文中基 {v₀,…,v_k} 的维数独立比较。",
+          "boundary": "这是论文第4.1节给出的 sl₂ 自带例子；下标从 0 开始，长度为 t 的项按原式含 A₁,₁⁻¹ 至 A₁,q⁻²⁽ᵗ⁻¹⁾⁻¹。q=2,3,5 的谱参数彼此不同；脚本将单项式作为形式参数元组枚举，并与文中基 {v₀,…,v_k} 的维数独立比较。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1104.2519",
+      "title": "Log-concavity of characteristic polynomials and the Bergman fan of matroids",
+      "topic": "graph",
+      "keywords": [
+        "bergman",
+        "characteristic",
+        "coefficient",
+        "computation",
+        "converse",
+        "display",
+        "fan",
+        "k-1",
+        "lines",
+        "log-concavity",
+        "matroids",
+        "middle",
+        "polynomials",
+        "printed",
+        "proof",
+        "unnamed"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/842",
+      "examples": [
+        {
+          "label": "Unnamed lemma in proof of Proposition p:computation, converse display (lines 436-439): printed middle coefficient (v_{l_{k-1}}-v_k)",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "uniform matroid U_n 的旗，n=2,...,20，k=2,...,min(5,n)，共 70 个有效旗；首先检查论文 Example 4.1 中 n=2 的情形",
+          "procedure": "不是被排除的退化情形：Example 4.1 明确包含 U_2（ground set {0,1,2}），k=2 是允许的旗长度；F_1、F_2 均为平坦且初始，min(F_1)=2>min(F_2)=1>0，所用 v 满足严格递增。按定义构造的点在坐标 1、2 上为 (1,2)，而将印刷的 v_k 按通常坐标含义读取…",
+          "boundary": "不是被排除的退化情形：Example 4.1 明确包含 U_2（ground set {0,1,2}），k=2 是允许的旗长度；F_1、F_2 均为平坦且初始，min(F_1)=2>min(F_2)=1>0，所用 v 满足严格递增。按定义构造的点在坐标 1、2 上为 (1,2)，而将印刷的 v_k 按通常坐标含义读取得到 (1,1)。若将 v_k 改读为 v_{l_k}，表达式即正确；结合前文定义，这是明显漏写 l 下标的笔误，而非主论证的实质性反例。",
+          "counterexample": "n=2, k=2：脚本打印 first counterexample: n=2, k=2, printed=[1, 1], defined=[1, 2]；其中 v_1=1<v_2=2，F_1={2}, F_2={1,2}。"
+        },
+        {
+          "label": "Proposition 2.4",
+          "status": "pass",
+          "severity": "无",
+          "technique": "论文 Example 4.1 的 U_{n+1,n+1}，n∈{3,4,5,6,7,8}，逐一测试 k=0,...,n，共 39 个 (n,k) 组合",
+          "procedure": "这些 uniform matroid 简单且可实现；所有真平坦均已按论文定义枚举，旗的每一步用其新增元素的顺序唯一表示，并直接检查 min(F_1)>...>min(F_k)>0。约化特征多项式由 (q-1)^(n+1)/(q-1)=(q-1)^n 得到 μ^k=binomial(n,k)，与枚举比较一致；该测试也覆…",
+          "boundary": "这些 uniform matroid 简单且可实现；所有真平坦均已按论文定义枚举，旗的每一步用其新增元素的顺序唯一表示，并直接检查 min(F_1)>...>min(F_k)>0。约化特征多项式由 (q-1)^(n+1)/(q-1)=(q-1)^n 得到 μ^k=binomial(n,k)，与枚举比较一致；该测试也覆盖论文自己的 uniform-matroid 例子。",
+          "counterexample": ""
+        },
+        {
+          "label": "Theorem 6.2",
+          "status": "pass",
+          "severity": "无",
+          "technique": "24 个连通简单图拟阵：顶点数 3,...,7；逐图用边子集容斥计算特征多项式并检查约化系数的对数凹性",
+          "procedure": "在最小允许阶数按定义展开，两边按同一基排序并逐系数比较，记录首个差异。",
+          "boundary": "所有测试图均为连通简单图，其图拟阵简单且可实现；用 χ_M(q)=P_G(q)/q 并再除以 q-1 得到论文所定义的约化特征多项式系数。通过并查集对每个边子集计连通分支，独立实现了染色多项式的容斥计算。有限样例测试不代替一般证明。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1107.5016",
+      "title": "On L-spaces and left-orderable fundamental groups",
+      "topic": "nt",
+      "keywords": [
+        "formula",
+        "fundamental",
+        "groups",
+        "homology",
+        "l-spaces",
+        "left-orderable"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/784",
+      "examples": [
+        {
+          "label": "Section 3, homology formula",
+          "status": "pass",
+          "severity": "无",
+          "technique": "11 个 GL₂(ℤ) 矩阵：论文中的交换矩阵例子 (a,b,c,d)=(0,1,1,0)，以及 (1,0,c,1), c∈{1,...,10}。",
+          "procedure": "测试矩阵均满足 det=±1 且 c≠0，故不是非有理同调球边界情形；论文给出的交换矩阵示例也复现了 |H₁|=16 且 H₁≅ℤ/4⊕ℤ/4。枚举直接按论文给定 H₁(N) 与 φ₀、φ₁ 的像建立拼接群的整数关系，再枚举商群元素；结果与 16|c| 一致。",
+          "boundary": "测试矩阵均满足 det=±1 且 c≠0，故不是非有理同调球边界情形；论文给出的交换矩阵示例也复现了 |H₁|=16 且 H₁≅ℤ/4⊕ℤ/4。枚举直接按论文给定 H₁(N) 与 φ₀、φ₁ 的像建立拼接群的整数关系，再枚举商群元素；结果与 16|c| 一致。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1107.5544",
+      "title": "The size of a hypergraph and its matching number",
+      "topic": "graph",
+      "keywords": [
+        "hypergraph",
+        "its",
+        "matching",
+        "number",
+        "size"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/834",
+      "examples": [
+        {
+          "label": "Theorem 1.2",
+          "status": "pass",
+          "severity": "无",
+          "technique": "独立脚本对 k=1、n∈{7,...,20}、所有正整数 t<n/3 的 54 组参数穷举了 11,983,616 个超图；同时核对了该族中达到论文界的构造。",
+          "procedure": "未出现失败实例。穷举时匹配按原文定义为互不相交的单点边，且全部参数满足定理严格条件；所测范围只覆盖 k=1，不外推为对所有 k 的验证。论文没有单独编号的数值例子，检查了其引言描述的极值构造在该子族中的对应情形。",
+          "boundary": "未出现失败实例。穷举时匹配按原文定义为互不相交的单点边，且全部参数满足定理严格条件；所测范围只覆盖 k=1，不外推为对所有 k 的验证。论文没有单独编号的数值例子，检查了其引言描述的极值构造在该子族中的对应情形。",
+          "counterexample": ""
+        },
+        {
+          "label": "Corollary 3.2",
+          "status": "pass",
+          "severity": "无",
+          "technique": "独立脚本对 k∈{2,3}、n∈{3,4,5,6} 及每组参数下全部满足 kt≤n 的 t，穷举 13 组参数共 2,198,682 个 k-一致超图。",
+          "procedure": "直接按原文逐点度数阈值 2(t-1)C(n-2,k-2) 检查，并按两两不交边的枚举验证匹配数；所有参数满足 kt≤n，没有使用退化定义或替代读法。有限枚举中未发现反例。",
+          "boundary": "直接按原文逐点度数阈值 2(t-1)C(n-2,k-2) 检查，并按两两不交边的枚举验证匹配数；所有参数满足 kt≤n，没有使用退化定义或替代读法。有限枚举中未发现反例。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1112.2642",
+      "title": "Quasi-isolated blocks and Brauer's height zero conjecture",
+      "topic": "other",
+      "keywords": [
+        "blocks",
+        "brauer",
+        "conjecture",
+        "height",
+        "lines",
+        "part",
+        "quasi-isolated",
+        "supplement",
+        "zero"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/848",
+      "examples": [
+        {
+          "label": "Supplement Lemma, part (a) (lines 277–289)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "n∈{2,3}，两种原文指定的作用各取一个构造，共4个半直积群。",
+          "procedure": "满足原文 n≥2；两个作用分别按加法坐标写成 (a,b)↦(b,a) 与 (a,b)↦(−a−b,b)，未替换定义。原文此处没有给出小群数值例。枚举先覆盖 A 的全部子群 K，再覆盖全部 g∈P\\A；任一不包含于 A 的子群 N 都满足 N∩A=K 且 N=⟨K,g⟩（因 P/A 阶为2），因此脚本能检查所有可能的阿…",
+          "boundary": "满足原文 n≥2；两个作用分别按加法坐标写成 (a,b)↦(b,a) 与 (a,b)↦(−a−b,b)，未替换定义。原文此处没有给出小群数值例。枚举先覆盖 A 的全部子群 K，再覆盖全部 g∈P\\A；任一不包含于 A 的子群 N 都满足 N∩A=K 且 N=⟨K,g⟩（因 P/A 阶为2），因此脚本能检查所有可能的阿贝尔正规 N。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1201.5088",
+      "title": "Identities involving Frobenius-Euler polynomials arising from non-linear differential equations",
+      "topic": "seq",
+      "keywords": [
+        "arising",
+        "closed",
+        "differential",
+        "equations",
+        "form",
+        "frobenius-euler",
+        "identities",
+        "involving",
+        "its",
+        "non-linear",
+        "polynomials",
+        "source"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/745",
+      "examples": [
+        {
+          "label": "Theorem 3: closed form for H_n^{(N)}(u) (and its source Theorem 1 / eq. 52)",
+          "status": "fail",
+          "severity": "实质性",
+          "technique": "脚本以精确有理数按 u=2、N=1..5、n=0..5 的顺序检查；N=1 的 n=0..5 均通过，随后在 N=2,n=0 首次失败并停止（共 7 个系数实例）。",
+          "procedure": "在最小允许阶数按定义展开，两边按同一基排序并逐系数比较，记录首个差异。",
+          "boundary": "不是退化参数：u=2 满足 u≠1 且 u≠0，N=2 为正整数，n=0 是论文明确允许的指标；未见其他默认条件排除此例。定义没有歧义：((1-u)/(e^t-u))^2 的常数项必为1，且独立地由指数生成函数卷积也算得1。直接微分 F=1/(e^t-u) 得 F'=-F-uF^2，而论文式(8)写成 -F+uF^2；该符号错误导致式(52)及定理3的系数公式失败，不只是未影响主结论的孤立边界情形。",
+          "counterexample": "u=2,N=2,n=0：定理公式=-1；生成函数乘积的系数卷积枚举=1，直接取常数项也得1。脚本另打印式(8)核对：F(0)=-1、F'(0)=-1，而文中 -F+uF^2 在 t=0 给出3。"
+        }
+      ]
+    },
+    {
+      "paper": "1201.6529",
+      "title": "The phase transition in random graphs – a simple proof",
+      "topic": "graph",
+      "keywords": [
+        "graphs",
+        "part",
+        "phase",
+        "proof",
+        "random",
+        "simple",
+        "transition"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/884",
+      "examples": [
+        {
+          "label": "Lemma 1, proof of part 2",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "ε=1/10; n∈{20,40,...,400}（20 个参数实例；N0 均为整数且 0<p<1）",
+          "procedure": "不是退化情形：ε=1/10 为固定正小常数，n>1 且 p∈(0,1)，符合超临界设定。用二项分布方差 N0*p*(1-p) 的精确有理数计算复核，代码另行断言与独立展开式相等。论文没有给出可用于本句的具体数值例子；其公式本身已直接用来核验。按渐近记号的通常含义，“of order n”即 Θ(n)，此断言不成立；若…",
+          "boundary": "不是退化情形：ε=1/10 为固定正小常数，n>1 且 p∈(0,1)，符合超临界设定。用二项分布方差 N0*p*(1-p) 的精确有理数计算复核，代码另行断言与独立展开式相等。论文没有给出可用于本句的具体数值例子；其公式本身已直接用来核验。按渐近记号的通常含义，“of order n”即 Θ(n)，此断言不成立；若宽松地只读作 O(n)，上界虽成立，却不足以支持下文 Chebyshev 推导 whp 所需的误差概率。将该处改为标准差为 Θ(√n) 后，Chebyshev 论证成立，故这是文字/阶数笔误，并非主定理反例。",
+          "counterexample": "ε=1/10、n=20：脚本打印 N0=20、标准差=1.01955872808、标准差/n=0.0509779364039。精确方差公式进一步给出固定 ε 时 Var(sum)/n^2=ε(1+ε)/(2n)*(1-(1+ε)/n)→0，因此标准差/n→0，不可能是 Θ(n)。"
+        }
+      ]
+    },
+    {
+      "paper": "1203.5657",
+      "title": "Silting objects, simple-minded collections, t-structures and co-t-structures for finite-dimensional algebras",
+      "topic": "nt",
+      "keywords": [
+        "algebras",
+        "co-t-structures",
+        "collections",
+        "finite-dimensional",
+        "objects",
+        "silting",
+        "simple-minded",
+        "t-structures"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/794",
+      "examples": [
+        {
+          "label": "Lemma 8.5(a),(b)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "R(n), L(n)：n∈{0,1,…,8}（9个 n 值；每个 n 检查预言区间及其两侧的整数 m）。",
+          "procedure": "先核对论文自己的边界实例 R(0)=L(0)=P₂，脚本算得 m=0 的 Hom 维数为 1，其余所测次数为 0；n=0 是原文允许的情形，不是被默认排除的退化值。按原文 Hom(P₂,M)=H⁰(M)e₂，直接对复形的 e₂-分量计算核模像，并用 F₂ 向量枚举独立复算。所用矩阵仅有 0 和恒等映射，秩不依赖 K …",
+          "boundary": "先核对论文自己的边界实例 R(0)=L(0)=P₂，脚本算得 m=0 的 Hom 维数为 1，其余所测次数为 0；n=0 是原文允许的情形，不是被默认排除的退化值。按原文 Hom(P₂,M)=H⁰(M)e₂，直接对复形的 e₂-分量计算核模像，并用 F₂ 向量枚举独立复算。所用矩阵仅有 0 和恒等映射，秩不依赖 K 的特征；未发现由另一种合理记号读法产生的反例。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1209.5122",
+      "title": "Introduction to twisted commutative algebras",
+      "topic": "nt",
+      "keywords": [
+        "algebras",
+        "commutative",
+        "formula",
+        "hook-content",
+        "introduction",
+        "littlewood",
+        "richardson",
+        "twisted",
+        "公式",
+        "系数例"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/873",
+      "examples": [
+        {
+          "label": "公式 (2.6.1)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "20 个分拆：论文例子 (5,3,2)，所有大小 1 至 5 的分拆，以及 (6,)；用标准杨表的子集动态规划枚举维数并与钩长公式比较。",
+          "procedure": "参数均为合法非空分拆；将标准杨表逐格枚举（每格必须晚于其左邻格和上邻格）作为独立计数，和公式计算逐例相符。先复现论文自身的例子 dim M_(5,3,2)=450。",
+          "boundary": "参数均为合法非空分拆；将标准杨表逐格枚举（每格必须晚于其左邻格和上邻格）作为独立计数，和公式计算逐例相符。先复现论文自身的例子 dim M_(5,3,2)=450。",
+          "counterexample": ""
+        },
+        {
+          "label": "Hook-content formula",
+          "status": "pass",
+          "severity": "无",
+          "technique": "20 个合法 (lambda,n)：论文例子 ((4,2,1),6)，所有大小 1 至 5 的分拆（n=max(3,length(lambda)))，以及 ((6,),3)；每例均满足 n>=length(lambda)。",
+          "procedure": "参数满足 GL(n) 多项式不可约表示的长度条件。独立逐一枚举半标准杨表（行弱递增、列严格递增）计数，并与钩内容积公式比较；论文的 ((4,2,1),6) 例子复现为 2520。",
+          "boundary": "参数满足 GL(n) 多项式不可约表示的长度条件。独立逐一枚举半标准杨表（行弱递增、列严格递增）计数，并与钩内容积公式比较；论文的 ((4,2,1),6) 例子复现为 2520。",
+          "counterexample": ""
+        },
+        {
+          "label": "Littlewood–Richardson 系数例 2.15",
+          "status": "pass",
+          "severity": "无",
+          "technique": "20 个系数：原文的 c^(5,3,2,1)_(3,1),(4,2,1) 例子；另取 19 对大小均为 1 至 3 的分拆 (lambda,mu)，对 nu=lambda+mu 枚举并核验系数为 1。",
+          "procedure": "在最小允许阶数按定义展开，两边按同一基排序并逐系数比较，记录首个差异。",
+          "boundary": "按文中 LR tableaux 定义直接枚举 skew 图 nu/lambda 的填数，逐项检查内容、半标准条件及 reading word 的 lattice 条件；使用论文自己的系数 3 作为首个用例，且成功复现。其余用例核验论文同段给出的 c^(lambda+mu)_(lambda,mu)=1 特例。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1210.6363",
+      "title": "Orbifold completion of defect bicategories",
+      "topic": "other",
+      "keywords": [
+        "a-d",
+        "bicategories",
+        "completion",
+        "defect",
+        "orbifold",
+        "例子",
+        "前的量子维数计算"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/790",
+      "examples": [
+        {
+          "label": "A-D 例子（Theorem 7.6 前的量子维数计算）",
+          "status": "pass",
+          "severity": "无",
+          "technique": "d ∈ {2,3,...,20}（均满足 d≥2；d=2 为该族的首个实例）",
+          "procedure": "未发现失败。先按文中的分次张量微分构造矩阵因子分解，逐项复核其 supertrace 公式，再以精确有理数执行单项式 Grothendieck 留数提取；d=2 的实例也通过。两边量子维数分别为论文给出的 dim_r(X)=1、dim_l(X)=2。",
+          "boundary": "未发现失败。先按文中的分次张量微分构造矩阵因子分解，逐项复核其 supertrace 公式，再以精确有理数执行单项式 Grothendieck 留数提取；d=2 的实例也通过。两边量子维数分别为论文给出的 dim_r(X)=1、dim_l(X)=2。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1302.0437",
+      "title": "Skew Calabi-Yau Algebras and Homological Identities",
+      "topic": "nt",
+      "keywords": [
+        "algebras",
+        "calabi-yau",
+        "graded-twist",
+        "homological",
+        "identities",
+        "presentation",
+        "skew"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/905",
+      "examples": [
+        {
+          "label": "Example 5.5, graded-twist presentation",
+          "status": "pass",
+          "severity": "无",
+          "technique": "20 组非零有理数 p_ij 参数，w=2,3,4,5,6 循环取值；首组为 Example 5.5 中 w=2 的特例。逐组核验所有生成元对的扭曲乘积关系及生成元三元组的结合律。",
+          "procedure": "所有参数均非零，且 w≥2，取值在特征零的有理数域中；不存在零参数或低维退化情形。脚本直接依照文中 σ_i 与左 graded twist 乘法计算生成元乘积，并另外检查生成元三元组结合律。扭曲代数按定义具有与 B 相同的多重分次向量空间，因此此处核验的是构造关系的一致性；没有把它误当作对 Ext 同调结论的独立验证。",
+          "boundary": "所有参数均非零，且 w≥2，取值在特征零的有理数域中；不存在零参数或低维退化情形。脚本直接依照文中 σ_i 与左 graded twist 乘法计算生成元乘积，并另外检查生成元三元组结合律。扭曲代数按定义具有与 B 相同的多重分次向量空间，因此此处核验的是构造关系的一致性；没有把它误当作对 Ext 同调结论的独立验证。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1306.5031",
+      "title": "C_2-cofiniteness of cyclic-orbifold models",
+      "topic": "code",
+      "keywords": [
+        "cofiniteness",
+        "cyclic-orbifold",
+        "models"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/861",
+      "examples": [
+        {
+          "label": "Lemma 10",
+          "status": "pass",
+          "severity": "无",
+          "technique": "n=0,...,19；k=1,...,6；24 个整数值测试序列（20 个有限区间基序列及常数、线性、二次、交错序列）。",
+          "procedure": "论文未给出该恒等式的具体数值例子；按文中 S f(n)=(-1)^n∑_{j=0}^n binom(n,j)(-1)^j f(n-j)、T f(n)=(-1)^n f(n) 独立实现，并逐项比较迭代 ST 与闭式。实际脚本运行通过；这只是所列有限范围内的核对，不外推为全称证明。",
+          "boundary": "论文未给出该恒等式的具体数值例子；按文中 S f(n)=(-1)^n∑_{j=0}^n binom(n,j)(-1)^j f(n-j)、T f(n)=(-1)^n f(n) 独立实现，并逐项比较迭代 ST 与闭式。实际脚本运行通过；这只是所列有限范围内的核对，不外推为全称证明。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1401.3495",
+      "title": "Nonlinear large deviations",
+      "topic": "seq",
+      "keywords": [
+        "deviations",
+        "large",
+        "nonlinear",
+        "后的",
+        "系数示例"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/822",
+      "examples": [
+        {
+          "label": "Theorem 1.4 后的 C_4 系数示例",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "H=C_4；先复现论文分界点 δ=16，再枚举检查 δ∈{1,2,4,8,16,25,64}；Theorem 1.4 要求的连通、有限简单图、Δ≥2、δ>0 均满足。",
+          "procedure": "在最小允许阶数按定义展开，两边按同一基排序并逐系数比较，记录首个差异。",
+          "boundary": "不是退化参数：C4 是连通有限简单图，k=4、Δ=2，δ=1>0。脚本直接枚举 C4 的独立集得到 P_{C4}(x)=1+4x+2x²；按 Theorem 1.4 的通式，θ 解 1+4θ+2θ²=2，且 c=min{θ, 1/2·δ^(2/4)}=θ。另用二次方程直接计算得到相同 θ=0.224744871392；原文分段式在 δ<16 分支得到 0.500000000000。边界 δ=16 的论文示例可以复现，但不消除 δ=1 的冲突。两处结论指向同一系数，读法无歧义；这是显式例子中分段区间对调的笔误，而非 Theorem 1.4 通式本身的反例。",
+          "counterexample": "δ=1：Theorem 1.4 给出 c=0.224744871392（θ=0.224744871392）；C4 分段示例给出 c=0.500000000000。脚本输出还复现 δ=16 时两式均为 2.000000000000。"
+        }
+      ]
+    },
+    {
+      "paper": "1402.0485",
+      "title": "Local algorithms for independent sets are half-optimal",
+      "topic": "alg",
+      "keywords": [
+        "algorithms",
+        "are",
+        "half-optimal",
+        "independent",
+        "local",
+        "sets"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/867",
+      "examples": [
+        {
+          "label": "Lemma 4.4",
+          "status": "pass",
+          "severity": "无",
+          "technique": "18 参数实例：n∈{2,3,4}，k∈{1,2}，λ=1，p∈{0,1/2,1}；穷举共核验 231 个可实现 profile。",
+          "procedure": "这些参数满足 λ>0、λ/n≤1、k≥1 和 p∈[0,1]。论文没有给 Lemma 4.4 的数值例子；脚本先覆盖全空 profile 的基本情形，再对所有有序 k 元子集组及所有 S 逐一精确枚举。单条 tuple 的边约束概率按文中独立边试验精确相乘，未使用随机抽样；并将公式指数与直接按顶点类型枚举的禁配顶点对…",
+          "boundary": "这些参数满足 λ>0、λ/n≤1、k≥1 和 p∈[0,1]。论文没有给 Lemma 4.4 的数值例子；脚本先覆盖全空 profile 的基本情形，再对所有有序 k 元子集组及所有 S 逐一精确枚举。单条 tuple 的边约束概率按文中独立边试验精确相乘，未使用随机抽样；并将公式指数与直接按顶点类型枚举的禁配顶点对数交叉核对。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1402.7364",
+      "title": "Smooth and proper noncommutative schemes and gluing of DG categories",
+      "topic": "other",
+      "keywords": [
+        "categories",
+        "commutative-plane",
+        "gluing",
+        "noncommutative",
+        "proper",
+        "schemes",
+        "smooth",
+        "specialization"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/819",
+      "examples": [
+        {
+          "label": "Section 5.3, commutative-plane specialization",
+          "status": "pass",
+          "severity": "无",
+          "technique": "素数域 F_p，p∈{2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67}；逐一计算 Sym²(F_p³) 的单项式基及乘法映射秩。",
+          "procedure": "这仅核验论文所述交换射影平面特例 V⊗V→S²V：各单项式 x_i x_j 均由相应基张量映到，秩为 6；未把该有限域特例冒充为对所有非交换变形的证明。底域在本处没有特征排除；Remark 5.11 也明确说明 L1≅L2 对应通常的交换射影平面。",
+          "boundary": "这仅核验论文所述交换射影平面特例 V⊗V→S²V：各单项式 x_i x_j 均由相应基张量映到，秩为 6；未把该有限域特例冒充为对所有非交换变形的证明。底域在本处没有特征排除；Remark 5.11 也明确说明 L1≅L2 对应通常的交换射影平面。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1405.2531",
+      "title": "Silting modules",
+      "topic": "other",
+      "keywords": [
+        "definition",
+        "modules",
+        "silting"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/855",
+      "examples": [
+        {
+          "label": "Definition 2.8",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "n ∈ {3,4,...,20}（18 个移位下标的一致性核对；该项是记号定义而非数值定理）",
+          "procedure": "不是退化参数造成的；全文默认条件只规定范畴和右模约定，与下标字母无关；该定义前半段已将共-t-结构记为 (U_{≥0},U_{≤0})，且同段对 U_{≥n} 的平移也使用 U。将 V 改为 U 即消除此处不一致，因此按论文的表述应归为明显记号笔误，而非实质性定理反例。",
+          "boundary": "不是退化参数造成的；全文默认条件只规定范畴和右模约定，与下标字母无关；该定义前半段已将共-t-结构记为 (U_{≥0},U_{≤0})，且同段对 U_{≥n} 的平移也使用 U。将 V 改为 U 即消除此处不一致，因此按论文的表述应归为明显记号笔误，而非实质性定理反例。",
+          "counterexample": "n=3：脚本实际打印原文为 \\Ucal_{\\leq 3}:=\\Vcal_{\\leq 0}[-3]，而同一共-t-结构的下标平移应为 \\Ucal_{\\leq 3}:=\\Ucal_{\\leq 0}[-3]。"
+        }
+      ]
+    },
+    {
+      "paper": "1407.6180",
+      "title": "The package HarmonicSums: Computer Algebra and Analytic aspects of Nested Sums",
+      "topic": "nt",
+      "keywords": [
+        "algebra",
+        "analytic",
+        "aspects",
+        "computer",
+        "harmonicsums",
+        "nested",
+        "package",
+        "reducetobasis",
+        "sums",
+        "transformtossums",
+        "示例"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/851",
+      "examples": [
+        {
+          "label": "TransformToSSums 示例 In[6]",
+          "status": "pass",
+          "severity": "无",
+          "technique": "n ∈ {1,2,3,4,5,6,7,8}，使用精确有理数直接枚举输入和并比较文中输出式",
+          "procedure": "把论文 In[6] 所示原始双重求和和输出闭式分别直接实现，S_2(n)=Σ_{j=1}^n 1/j²，所有运算均为精确有理数；论文自身给出的该例通过。",
+          "boundary": "把论文 In[6] 所示原始双重求和和输出闭式分别直接实现，S_2(n)=Σ_{j=1}^n 1/j²，所有运算均为精确有理数；论文自身给出的该例通过。",
+          "counterexample": ""
+        },
+        {
+          "label": "ReduceToBasis 示例 In[14]",
+          "status": "pass",
+          "severity": "无",
+          "technique": "n ∈ {1,2,3,4,5,6,7,8}，按文中有限调和和定义精确计算",
+          "procedure": "将 S[a,b,n] 按文中从 1 到 n 的弱嵌套求和计算，将单层 S[a,n] 独立直接求和；精确有理数检验重现了论文自己的 In[14] 结果。",
+          "boundary": "将 S[a,b,n] 按文中从 1 到 n 的弱嵌套求和计算，将单层 S[a,n] 独立直接求和；精确有理数检验重现了论文自己的 In[14] 结果。",
+          "counterexample": ""
+        },
+        {
+          "label": "ReduceToBasis 示例 In[15]",
+          "status": "pass",
+          "severity": "无",
+          "technique": "n ∈ {1,2,3,4,5,6,7,8}，按文中一般化 S 和定义精确计算",
+          "procedure": "按文中每层含底数幂的定义直接枚举双层和；右侧的两个单层和也分别直接求和并用精确有理数比较，复现论文自身 In[15] 示例。",
+          "boundary": "按文中每层含底数幂的定义直接枚举双层和；右侧的两个单层和也分别直接求和并用精确有理数比较，复现论文自身 In[15] 示例。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1505.08010",
+      "title": "Interlacing Families IV: Bipartite Ramanujan Graphs of All Sizes",
+      "topic": "graph",
+      "keywords": [
+        "all",
+        "bipartite",
+        "families",
+        "graphs",
+        "interlacing",
+        "ramanujan",
+        "sizes"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/747",
+      "examples": [
+        {
+          "label": "Lemma 3.10",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "d ∈ {3,...,20}；每个维数测试一般对称矩阵及交换不变的满秩正定对称矩阵；先用 d=3 的非交换不变输入核对秩为 2 的计算。",
+          "procedure": "从小实例直接构造矩阵，按原文重数和归一化约定核对特征多项式或谱。",
+          "boundary": "不是零矩阵或奇异矩阵导致的退化反例：A=9I+J 的特征值为 9（重数 d−1）与 9+d，故在测试维数上正定满秩；Lemma 3.10 没有排除交换不变矩阵。按原文‘秩恰为 2’读法确实失败；改读为‘秩至多 2’则对 d=3,...,20 的两类测试都成立，且迹均为 0。Lemma 本身没有单独给数值例子，脚本先检验其证明显示的一般非不变情形确实给出秩 2，再以精确有理数消元和直接检查零矩阵两种方式确认反例。证明后续只需秩至多 2、迹为 0 的性质，因此属于措辞笔误，不导致其后论证失效。",
+          "counterexample": "脚本实跑输出：d=3，论文声称秩为 2，实际秩为 0，迹为 0；A=[[10,1,1],[1,10,1],[1,1,10]]。该 A=9I+J 正定且满秩，并满足 σAσ^T=A。"
+        }
+      ]
+    },
+    {
+      "paper": "1512.01565",
+      "title": "Proof of the main conjecture in Vinogradov's mean value theorem for degrees higher than three",
+      "topic": "other",
+      "keywords": [
+        "analytic",
+        "conjecture",
+        "degrees",
+        "higher",
+        "introduction",
+        "main",
+        "mean",
+        "proof",
+        "representation",
+        "than",
+        "three",
+        "value",
+        "vinogradov"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/761",
+      "examples": [
+        {
+          "label": "Introduction: analytic representation of J_{s,n}(N)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "15 组 (n,s,N)：n∈{2,3,4}，s∈{1,2}，N∈{2,3,4,5} 中所列实例；每组均满足 n,N≥2、s≥1。",
+          "procedure": "用独立的 2s 元组直接枚举，与把 s 元组按 (Σx^i)_{i=1}^n 分组后求频数平方和相比较；后者正是对 [0,1]^n 上指数积分逐坐标使用整数频率正交性所得。所有变量范围遵照原文，未使用退化参数。",
+          "boundary": "用独立的 2s 元组直接枚举，与把 s 元组按 (Σx^i)_{i=1}^n 分组后求频数平方和相比较；后者正是对 [0,1]^n 上指数积分逐坐标使用整数频率正交性所得。所有变量范围遵照原文，未使用退化参数。",
+          "counterexample": ""
+        },
+        {
+          "label": "Theorem 10.1",
+          "status": "pass",
+          "severity": "无",
+          "technique": "n∈{3,4,5,6,7,8,9}，分别取 Δ=n+1−1/10000；另按论文式 (85) 核验 Δ=n+1、θ=0 的端点关系。",
+          "procedure": "将系统 (81) 按原文的 α_j、β_j、η_1=2、ω_n=0 用 Fraction 精确建立并求解；同时先核对附录给出的端点显式关系 η_j=2ω_j=2(n−j)/(n−1)。内部测试取 Δ<n+1 且非常接近 n+1，所有参数均满足定理范围。有限样本仅作自查，不据此外推证明。",
+          "boundary": "将系统 (81) 按原文的 α_j、β_j、η_1=2、ω_n=0 用 Fraction 精确建立并求解；同时先核对附录给出的端点显式关系 η_j=2ω_j=2(n−j)/(n−1)。内部测试取 Δ<n+1 且非常接近 n+1，所有参数均满足定理范围。有限样本仅作自查，不据此外推证明。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1512.02475",
+      "title": "Low Autocorrelation Binary Sequences",
+      "topic": "seq",
+      "keywords": [
+        "autocorrelation",
+        "binary",
+        "bound",
+        "boundary",
+        "branch",
+        "burnside",
+        "c-bound-mertens",
+        "case",
+        "combined",
+        "completeness",
+        "formula",
+        "low",
+        "m-classes-odd-n",
+        "min-ck",
+        "modulo",
+        "original",
+        "second",
+        "sequences",
+        "sign",
+        "sym-classes-n",
+        "symmetries"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/742",
+      "examples": [
+        {
+          "label": "Table 1 (N=14): completeness modulo symmetries",
+          "status": "fail",
+          "severity": "轻微",
+          "technique": "N=14：穷举全部 2^14 个序列，按反转、整体取反和交替取反生成对称轨道；逐一核验表中八个 run-length 编码。",
+          "procedure": "先在小实例上枚举对象，再按原文群作用分轨；分别核对原始计数与等价类数。",
+          "boundary": "不是退化参数；N=14 且编码长度确为14。脚本直接按论文的非周期相关定义计算全部2^14个序列，并用论文给出的R、C、A对称生成轨道；表列八项都可复现，但另有一条能量同为19且不属于这些轨道的序列。run-length按论文说明逐段交替解码。",
+          "counterexample": "N=14 时枚举得到 E_min=19、9 个对称类，表中列出 8 个；漏列类的 run-length 编码为 5111222，长度 14，E=19，且不等价于任何已列项。"
+        },
+        {
+          "label": "Eq. (C-bound-mertens): original bound",
+          "status": "pass",
+          "severity": "无",
+          "technique": "N=3,...,20，m=1；对每个N枚举所有序列/边界取值、自由补全和k=1,...,N-1。",
+          "procedure": "按原文的三段式 f-hat 公式及 b_k=(N-k) mod 2 实现；对每个边界配置先枚举精确 min_free |C_k|，再对每个自由赋值作为 C_k^star 检验不等式。比特异或计数实现与序列相关定义一致。脚本输出通过。",
+          "boundary": "按原文的三段式 f-hat 公式及 b_k=(N-k) mod 2 实现；对每个边界配置先枚举精确 min_free |C_k|，再对每个自由赋值作为 C_k^star 检验不等式。比特异或计数实现与序列相关定义一致。脚本输出通过。",
+          "counterexample": ""
+        },
+        {
+          "label": "Eq. (min-Ck): second branch sign",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "N=5,...,14；逐个枚举1≤m<N/2、每组所有2^N自旋赋值及k=1,...,N-m-1；输出首个第二分支反例。",
+          "procedure": "参数N=5、m=2留下一个自由自旋，非空自由集；边界配置对应s1=s2=-1、s4=s5=+1，中心项在C2中相消，真实C2恒为-1。按原文第二分支条件 -c≥Umax 成立，公式直接返回负数而min|Ck|必非负。加绝对值可修复此处，故按明显漏写绝对值的笔误处理；脚本仍按公式原样检测。",
+          "boundary": "参数N=5、m=2留下一个自由自旋，非空自由集；边界配置对应s1=s2=-1、s4=s5=+1，中心项在C2中相消，真实C2恒为-1。按原文第二分支条件 -c≥Umax 成立，公式直接返回负数而min|Ck|必非负。加绝对值可修复此处，故按明显漏写绝对值的笔误处理；脚本仍按公式原样检测。",
+          "counterexample": "N=5,m=2,k=2,boundary bitmask=3：c=-1，Umin=Umax=0。第二分支给出 c+Umax=-1；直接枚举得 min|C2|=1。"
+        },
+        {
+          "label": "Eq. (sym-classes-N): combined Burnside formula",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "N=3,...,12：穷举所有2^N序列并按R、C、A变换生成完整轨道。",
+          "procedure": "先在小实例上枚举对象，再按原文群作用分轨；分别核对原始计数与等价类数。",
+          "boundary": "不是群作用定义歧义：逐个序列按论文R、C、A生成轨道；对同一N，正文前面的偶数分支公式与枚举值一致。N=4并未被论文排除。合并指数对偶数N多出半个单位，故合并式按原样不成立；奇偶分支已给出正确值，归类为合并公式的笔误。",
+          "counterexample": "N=4：枚举得3个轨道，合并公式给出2.7071067811865475；前文奇偶分支公式给出3。"
+        },
+        {
+          "label": "Eq. (m-classes-odd-N): m=1 boundary case",
+          "status": "fail",
+          "severity": "轻微",
+          "technique": "奇数N=5,7,...,19，固定m=1；对左右两个边界自旋的4种配置按论文G_o作用取轨道。",
+          "procedure": "先在小实例上枚举对象，再按原文群作用分轨；分别核对原始计数与等价类数。",
+          "boundary": "N=5是合法奇数长度，边界自旋是序列首尾且互异位置；原文未声明m≥2。对投影到两端的群作用直接枚举，得到2类；同一m=1公式对所有测试的奇数N都给出1.5。该问题局限在m=1边界取值，归类为轻微。",
+          "counterexample": "N=5,m=1：4种边界配置在论文对称作用下有2个轨道，公式给出1.5。"
+        },
+        {
+          "label": "Section 3.1.4: C_3, N=12 example",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "N=12；枚举全部2^12个±1序列，对比定义式、该行重复项及紧接着的三条链分解。",
+          "procedure": "按引言定义 C3=Σ(i=1..9)s_i s_{i+3}；后续链式表达式与该定义在所有4096个序列上相符。只有示例第一行把s1s4重复了9次，与下一行所列三条链不一致，是明显排版笔误而非链分解定理错误。",
+          "boundary": "按引言定义 C3=Σ(i=1..9)s_i s_{i+3}；后续链式表达式与该定义在所有4096个序列上相符。只有示例第一行把s1s4重复了9次，与下一行所列三条链不一致，是明显排版笔误而非链分解定理错误。",
+          "counterexample": "N=12，s=-----------+：按定义 C3=7，重复s1s4的显示右侧=9，紧随其后的分组链表达式=7。"
+        }
+      ]
+    },
+    {
+      "paper": "1603.07007",
+      "title": "The Dimension and Minimum Distance of Two Classes of Primitive BCH Codes",
+      "topic": "code",
+      "keywords": [
+        "bch",
+        "classes",
+        "codes",
+        "coset",
+        "delta",
+        "dimension",
+        "distance",
+        "entries",
+        "eqn-sss",
+        "inequality",
+        "minimum",
+        "parameter",
+        "primitive",
+        "same",
+        "secret",
+        "sharing",
+        "thm-minimumwt2",
+        "two",
+        "typos"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/786",
+      "examples": [
+        {
+          "label": "Section 1 (delta, delta' in same coset)",
+          "status": "fail",
+          "severity": "轻微",
+          "technique": "(q,m,n,δ,δ′)=(2,4,15,2,4),(2,4,15,3,6),(3,3,26,2,6)；并用论文 Example 1 的 (q,m)=(2,4) 复现维数 10。",
+          "procedure": "δ=2、4 均满足 2≤δ<n，q=2 是论文允许的素数幂，m=4 非退化；按原文定义的根指数区间 1,...,δ-1 直接计算即得差异，陪集/设计距离的读法没有改变这一差别；论文 Example 1 的维数 10 可复现。",
+          "boundary": "δ=2、4 均满足 2≤δ<n，q=2 是论文允许的素数幂，m=4 非退化；按原文定义的根指数区间 1,...,δ-1 直接计算即得差异，陪集/设计距离的读法没有改变这一差别；论文 Example 1 的维数 10 可复现。",
+          "counterexample": "q=2,m=4,n=15：δ=2、δ′=4 属于同一陪集 {1,2,4,8}，但定义根并集大小分别为 4 和 8，生成多项式次数不同，因此码不相同。"
+        },
+        {
+          "label": "Theorem 5 (thm-minimumwt2)",
+          "status": "fail",
+          "severity": "轻微",
+          "technique": "q=3,m=4 对全部 (a,b)∈GF(3^4)^2 穷举；q=3,m=5 对全部 (a,b)∈GF(3^5)^2 穷举，并独立复算 (a,b)=(1,1)。",
+          "procedure": "在最小允许阶数按定义展开，两边按同一基排序并逐系数比较，记录首个差异。",
+          "boundary": "q=3 为奇素数，m=5≥4，a、b 均非零且不是退化参数；按原文迹码定义直接穷举全体参数，且用系数元组表示的独立有限域运算复算得到同一重量 171。q=3,m=4 的论文 Table V 示例 [80,6,51] 也已复现。此处错误仅在 Theorem 5 的最小重量判据，不影响前文最小距离结论。",
+          "counterexample": "q=3,m=5，取 a=b=1：x_0=1，u=Tr(1)=2，判据为真；但 c_(1,1) 的重量是 171，而全体参数穷举得到最小重量 153。"
+        },
+        {
+          "label": "Table 5 & Table 12 (parameter typos and m=3 entries)",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "Table V 的 (q,m)=(2,8)，Table XII 的 (q,m)=(3,4)、(3,3)；另按 Theorem 11 的奇偶维数公式核对其余表 XII 行。",
+          "procedure": "两个码长与全局定义 n=q^m−1 冲突，且相邻论文实例分别给出正确码长 255、80；不是索引或 q/m 读法差异。m=3,q=3 特殊行经完整循环码枚举得到 [26,11,8]，故不将该行误报。",
+          "boundary": "两个码长与全局定义 n=q^m−1 冲突，且相邻论文实例分别给出正确码长 255、80；不是索引或 q/m 读法差异。m=3,q=3 特殊行经完整循环码枚举得到 [26,11,8]，故不将该行误报。",
+          "counterexample": "Table V 的 q=2,m=8 行印 n=256，但 q^m−1=255；Table XII 的 q=3,m=4 行印 n=81，但 q^m−1=80。Table XII 的 m=3,q=3 行 [26,11,8] 的维数 11 经根陪集计算确认。"
+        },
+        {
+          "label": "Section 6 Secret sharing inequality (eqn-sss)",
+          "status": "fail",
+          "severity": "轻微",
+          "technique": "q=2,m=5；穷举 C~(2,5,δ2) 的全部 (a,b) 参数和 C~(2,5,δ3) 的全部 (a,b,c) 参数，坐标为 GF(2^5)^*。",
+          "procedure": "m=5 是文中 m≥5 条件允许的最小值，不是排除的退化码；先复现论文 Example 2 的 [31,15,8]，再按其迹表示穷举 32^3 组参数得到最小/最大非零重量 8、24。二元域上的权重定义无歧义；δ2 的同一实例比例为 12/20，错误仅在 δ3 族的 m=5 边界。",
+          "boundary": "m=5 是文中 m≥5 条件允许的最小值，不是排除的退化码；先复现论文 Example 2 的 [31,15,8]，再按其迹表示穷举 32^3 组参数得到最小/最大非零重量 8、24。二元域上的权重定义无歧义；δ2 的同一实例比例为 12/20，错误仅在 δ3 族的 m=5 边界。",
+          "counterexample": "q=2,m=5 的 C~(q,m,δ3)：枚举重量集合为 {0,8,12,16,20,24}，故 w_min/w_max=8/24=1/3，不大于阈值 (q−1)/q=1/2。"
+        }
+      ]
+    },
+    {
+      "paper": "1605.09223",
+      "title": "On large subsets of F_q^n with no three-term arithmetic progression",
+      "topic": "other",
+      "keywords": [
+        "arithmetic",
+        "large",
+        "progression",
+        "subsets",
+        "three-term"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/767",
+      "examples": [
+        {
+          "label": "Proposition 2",
+          "status": "pass",
+          "severity": "无",
+          "technique": "10组(q,n,d)：q=3,n=1,d=0,1,2；q=5,n=1,d=0,1,2,3,4；q=3,n=2,d=0,1。n=1 穷举所有多项式和 A 子集；n=2 穷举所有多项式并测试空集、单点、两点及全空间 A。所有满足系数和为零的(alpha,beta,gamma)均检查。",
+          "procedure": "在最小允许阶数按定义展开，两边按同一基排序并逐系数比较，记录首个差异。",
+          "boundary": "代码按截断单项式定义在素数域中直接计算。n=1 的所有多项式、A 子集和系数三元组均已穷举；n=2 的 A 范围如上所列。论文未给独立数值例子；Remark 3 的 CLP 特例(alpha,beta,gamma)=(1,-1,0)包含于系数枚举中。无失败案例需要排除退化情形或笔误。",
+          "counterexample": ""
+        },
+        {
+          "label": "Theorem 4",
+          "status": "pass",
+          "severity": "无",
+          "technique": "(q,n)=(3,1),(3,2),(5,1)：每组穷举 F_q^n 的全部子集 A 和所有 alpha+beta+gamma=0、gamma!=0 的系数，检查方程是否只有对角解并与 3m_{(q-1)n/3} 比较。另核对 Corollary 5 中 q=3 的指数常数小于 2.756。",
+          "procedure": "在最小允许阶数按定义展开，两边按同一基排序并逐系数比较，记录首个差异。",
+          "boundary": "逐点按有限域方程检查，严格使用 gamma 非零和“仅对角解”前提；所列三组参数均穷举全部 A。推论 5 的常数按原文 e^theta=(sqrt(33)-1)/8 代入。未发现失败案例。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1701.05212",
+      "title": "Locally recoverable codes from algebraic curves and surfaces",
+      "topic": "code",
+      "keywords": [
+        "algebraic",
+        "bound",
+        "codes",
+        "constructed",
+        "cover",
+        "cubic",
+        "curves",
+        "examples",
+        "formula",
+        "general",
+        "kummer",
+        "length",
+        "locally",
+        "plane",
+        "quartic16",
+        "recoverable",
+        "smooth",
+        "summary",
+        "surfaces",
+        "triple",
+        "triplecoverf16",
+        "triplecoverf32"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/880",
+      "examples": [
+        {
+          "label": "Section 7.2 (Plane section bound for smooth cubic surfaces)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "先复现论文 Example 7.3（F_4 上 n=18），再对 q∈{7,13,19,31,37,43,61,67,73,79,97,103,109,127,139,151,157,163,181,193} 的光滑 Fermat 三次曲面逐点枚举长度；这些素数均满足 3|(q−1)。",
+          "procedure": "Example 7.3 的有限域模型首先由脚本复现为长度 18；其余 20 个参数均满足 Section 7.2 的 q 条件，逐个直接枚举 z=1 的全部基点并只计入非零立方值对应的三个纤维点，所得长度均在原文界内。没有把非立方的非零纤维误计入长度。",
+          "boundary": "Example 7.3 的有限域模型首先由脚本复现为长度 18；其余 20 个参数均满足 Section 7.2 的 q 条件，逐个直接枚举 z=1 的全部基点并只计入非零立方值对应的三个纤维点，所得长度均在原文界内。没有把非立方的非零纤维误计入长度。",
+          "counterexample": ""
+        },
+        {
+          "label": "Example 4.5 (ex:quartic16)",
+          "status": "fail",
+          "severity": "轻微",
+          "technique": "在论文指定的 F_16 上穷举全部 16×16 个仿射坐标对；以两种独立的 GF(16) 乘法实现重复计数，并检查 α^4+α+1=0 的全部四个根。",
+          "procedure": "不是退化参数；α 满足论文给定的多项式。直接按原文方程 (x²+x)²+(x²+x)(y²+y)+(y²+y)²+α=0 枚举，独立的位移位约简乘法与多项式卷积后长除约简两种实现一致；更换该多项式的任一根结果仍相同。字段与方程没有另一种合理解释可把 12 变为 36。该错误影响 Example 4.5 的点数和据此列…",
+          "boundary": "不是退化参数；α 满足论文给定的多项式。直接按原文方程 (x²+x)²+(x²+x)(y²+y)+(y²+y)²+α=0 枚举，独立的位移位约简乘法与多项式卷积后长除约简两种实现一致；更换该多项式的任一根结果仍相同。字段与方程没有另一种合理解释可把 12 变为 36。该错误影响 Example 4.5 的点数和据此列出的长度参数，属于单个例子的数值错误。",
+          "counterexample": "论文称 36 个仿射点；两种独立枚举均得到 12 个，四个满足条件的 α 根均给出 12。"
+        },
+        {
+          "label": "Table 2 (Section 8, Summary of constructed codes)",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "逐项检查表中 Example 5.2 行所列 t=1,...,13；以 t=11 的论文明确实例 (45,22,9) 检验表项，并按 Singleton 界复算 SG。",
+          "procedure": "t=11 在表列范围 1≤t≤13 内，不是边界或退化值。Example 5.2 的原文明确给出 (45,22,9)，与 Table 2 行的 42−2t=20 矛盾；该例的构造公式 n−(3t+3) 在 t=11 给 9。以定义 d≤n−k−ceil(k/r)+2 计算上界为 14，故 gap=5 而非表中 2。属…",
+          "boundary": "t=11 在表列范围 1≤t≤13 内，不是边界或退化值。Example 5.2 的原文明确给出 (45,22,9)，与 Table 2 行的 42−2t=20 矛盾；该例的构造公式 n−(3t+3) 在 t=11 给 9。以定义 d≤n−k−ceil(k/r)+2 计算上界为 14，故 gap=5 而非表中 2。属于 Section 8 摘要表的局部录入错误，不改变 Example 5.2 正文构造。",
+          "counterexample": "t=11：Table 2 公式给 d=20；Example 5.2 明确报告 d=9（其构造下界也是 9）；表列 SG=2，而 Singleton 界为 14，实际差值为 5。"
+        },
+        {
+          "label": "Section 5 (General Kummer triple cover length formula)",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "先用论文 Example 5.1 的 s=21 校准，再对 s∈{3,4,...,20} 核对每个完全分裂纤维的点数。",
+          "procedure": "非退化情形，且 Section 5 已明确假设 z^3=h、φ 的次数为 3。每个所取的完全分裂基点 Q 恰有三个原像，所以 s 个所选基点产生 n=3s 个评估坐标；Example 5.1 的 s=21、n=63 也直接确认这一点。无需额外字段或记号解释；同节后文的例子同样使用 3s。一般公式中的 2s 是明显笔误…",
+          "boundary": "非退化情形，且 Section 5 已明确假设 z^3=h、φ 的次数为 3。每个所取的完全分裂基点 Q 恰有三个原像，所以 s 个所选基点产生 n=3s 个评估坐标；Example 5.1 的 s=21、n=63 也直接确认这一点。无需额外字段或记号解释；同节后文的例子同样使用 3s。一般公式中的 2s 是明显笔误，公式应为 3s。",
+          "counterexample": "论文 Example 5.1：s=21 时该公式给 n=42，而例中明确给出的长度是 63；小实例 s=3 时公式给 6，三次覆盖纤维枚举为 9。"
+        },
+        {
+          "label": "Examples 5.2 and 5.4 (ex:triplecoverF16 and ex:triplecoverF32)",
+          "status": "pass",
+          "severity": "无",
+          "technique": "穷举 Example 5.2 的 F_16 椭圆曲线有理点及指定 g 值；穷举 Example 5.4 的 F_32 椭圆曲线有理点，对分母非零点直接测试原文三次多项式是否有三个不同根，并单独按无穷远点的函数极限处理该点。",
+          "procedure": "Example 5.2 实现先复现 #Y(F_16)=21，再得到 15 个非零立方值点。Example 5.4 总有理点数是 44（并非题述的 split-point 数），按原文特征 2 下的多项式逐点判断后得到 29 个分裂点；分母为零点不作为普通有限 f 值参与。计数与两例原文相符。",
+          "boundary": "Example 5.2 实现先复现 #Y(F_16)=21，再得到 15 个非零立方值点。Example 5.4 总有理点数是 44（并非题述的 split-point 数），按原文特征 2 下的多项式逐点判断后得到 29 个分裂点；分母为零点不作为普通有限 f 值参与。计数与两例原文相符。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "1704.04083",
+      "title": "Constructions of optimal LCD codes over large finite fields",
+      "topic": "code",
+      "keywords": [
+        "codes",
+        "conjecture",
+        "constructions",
+        "definition",
+        "digit",
+        "dimensions",
+        "fields",
+        "large",
+        "lcd",
+        "lengths",
+        "optimal",
+        "projection",
+        "theta",
+        "transposition"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/798",
+      "examples": [
+        {
+          "label": "Theorem 2(2)(e)",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "有限域 F_9，r=3；逐一测试 t∈{1,2,3,4}、n=tr、k=2，并穷举 F_9^2 的射影方向",
+          "procedure": "不是退化参数；r=3≡3 (mod 4)、q=9=r²、t=4=(q−1)/2、n=tr=12，故即使把 q=r² 视为隐含条件仍符合。二维 MDS 码要求生成矩阵任意两列线性无关；脚本独立枚举 F_9^2 的 10 个射影方向，少于所需 12 个。论文所引 Jin–Xing 结果经 Lemma 3 转换后要求 t≤…",
+          "boundary": "不是退化参数；r=3≡3 (mod 4)、q=9=r²、t=4=(q−1)/2、n=tr=12，故即使把 q=r² 视为隐含条件仍符合。二维 MDS 码要求生成矩阵任意两列线性无关；脚本独立枚举 F_9^2 的 10 个射影方向，少于所需 12 个。论文所引 Jin–Xing 结果经 Lemma 3 转换后要求 t≤(r−1)/2；本条把该上界写成 (q−1)/2，显然应为 r 而非 q，属于条件转录笔误。",
+          "counterexample": "q=9, r=3, t=4, n=12, k=2：论文条件满足，但 F_9^2 只有 10 个射影方向，不能给出长度 12、维数 2 的 MDS 生成矩阵所需的 12 个两两不成比例列。"
+        },
+        {
+          "label": "Definition of T_{u,theta}, Table 1 (T_4, T_5) & Conjecture",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "(q,n)∈{7,11,19}×{4,5,6}，共 9 组；另以 q=7,n=4 核验原文 Table 1 的参数范围",
+          "procedure": "按原文定义确实失败；x=(1,−1,0,0) 是非零且与 u 正交的向量，因而印刷的秩一映射将它送到 0。将映射改读为 x↦x+θ(x·u)u 时，对 θ=(p−1)/2 该矩阵在脚本测试的奇特征域上正交，说明遗漏恒等项是明显笔误；表中阶数和后续猜想在修正后的定义下未由本项反例否定。",
+          "boundary": "按原文定义确实失败；x=(1,−1,0,0) 是非零且与 u 正交的向量，因而印刷的秩一映射将它送到 0。将映射改读为 x↦x+θ(x·u)u 时，对 θ=(p−1)/2 该矩阵在脚本测试的奇特征域上正交，说明遗漏恒等项是明显笔误；表中阶数和后续猜想在修正后的定义下未由本项反例否定。",
+          "counterexample": "q=7,n=4, θ=3, u=(1,1,1,1), x=(1,6,0,0)：按印刷定义 T_{u,θ}(x)=(0,0,0,0)，但 x·x=2 (mod 7)，所以该映射不保持内积，且非可逆，不能属于 O_4(7)。"
+        },
+        {
+          "label": "Table 1 (|O_5(23)| digit transposition)",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "q∈{3,4,5,7,8,9,11,13,16,17,19,23,25}（Table 1 全部列出的 q）",
+          "procedure": "不是参数退化或定义歧义：q=23 是奇素数，O_5(q) 的阶为 2q^4(q^2−1)(q^4−1)；脚本还核验表中其余 12 个 q 值均与相应奇偶特征公式相符。q=23 这一处的乘积复算结果与表值不符，属于单个表格数字错误。",
+          "boundary": "不是参数退化或定义歧义：q=23 是奇素数，O_5(q) 的阶为 2q^4(q^2−1)(q^4−1)；脚本还核验表中其余 12 个 q 值均与相应奇偶特征公式相符。q=23 这一处的乘积复算结果与表值不符，属于单个表格数字错误。",
+          "counterexample": "q=23：Table 1 印为 82966104944640，阶公式给出 82696104944640。"
+        },
+        {
+          "label": "Table 5 (projection lengths and dimensions)",
+          "status": "fail",
+          "severity": "轻微",
+          "technique": "Table 5 中 F_27→F_3 的 24 项及 F_{2^m}→F_2 的 24 项；先核对表内示例 [4,1,4]_{F_{27}}→[12,3]_{F_3} 和 [3,1,3]_{F_{2^8}}→[24,8]_{F_2}",
+          "procedure": "在最小允许阶数按定义展开，两边按同一基排序并逐系数比较，记录首个差异。",
+          "boundary": "非退化参数，且先核验论文自己的 [3,1,3]_{F_{2^8}}→[24,8] 示例吻合。自对偶基投影将每个长度坐标替换为 ell 个 F_2 坐标，并将每个 F_{2^ell} 自由系数替换为 ell 个 F_2 系数；对表中全部 48 个列项逐坐标计数后，有三项不符：[5,1]_{F_{2^7}} 的 [30,6] 应为 [35,7]；[5,2]_{F_{2^7}} 的 [30,12] 应为 [35,14]；[5,4]_{F_{2^9}} 的码长 54 应为 45（维数 36 正确）。这些是表中个别参数错误。",
+          "counterexample": "输入码 [5,1,5]_{F_{2^7}}：表中投影参数为 [30,6,≥12]_{F_2}；逐坐标展开 7 个基系数后，长度应为 5×7=35，维数为 1×7=7，因此表中长度和维数均错。"
+        }
+      ]
+    },
+    {
+      "paper": "1803.02731",
+      "title": "Some binary BCH codes with length n=2^m+1",
+      "topic": "code",
+      "keywords": [
+        "bch",
+        "binary",
+        "codes",
+        "length"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/771",
+      "examples": [
+        {
+          "label": "Lemma 2.4(1)",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "q=2，(m,δ)=(4,2..4),(6,2..8),(8,2..6)，共15组；均满足偶数 m≥4 及 δ 范围。先用论文 n=9 的 C1、C3、C5 例子核对陪集枚举。",
+          "procedure": "m=4、δ=3 满足原文全部条件且不是平凡码的歧义读法；原文第1节定义 BCH 码根集为 C_b 至 C_{b+δ−2}，故 C(n,2,4,0) 的根集确为 C0∪C1∪C2。独立实现先复现论文 n=9 示例，再按陪集去重计数；换成根下标 0..δ−1 的直接集合枚举仍得到维数 8。问题集中在第二式对奇数 δ 的 …",
+          "boundary": "m=4、δ=3 满足原文全部条件且不是平凡码的歧义读法；原文第1节定义 BCH 码根集为 C_b 至 C_{b+δ−2}，故 C(n,2,4,0) 的根集确为 C0∪C1∪C2。独立实现先复现论文 n=9 示例，再按陪集去重计数；换成根下标 0..δ−1 的直接集合枚举仍得到维数 8。问题集中在第二式对奇数 δ 的 δ 与 δ−1 下标偏移，按定义将其改成 q^m−2m(δ−1−⌊(δ−1)/q⌋) 即可，判断为明显笔误。",
+          "counterexample": "q=2,m=4,n=17,δ=3：第二个码按定义集 C0∪C1∪C2 暴力枚举维数为 8，论文公式给出 0。"
+        },
+        {
+          "label": "Example 2",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "IA 2 递推在 t=2,3,4,5,6,7,8 的全部子区间（共127个）；逐项核对无交、连续并覆盖 [1,3·2^(4t−6)]。另按原文低位优先展开直接核对 Example 2 的 t=8、s=8,10,15。",
+          "procedure": "s=10 的展开 (01010)_2 按原文定义对应 i=1、λ=16；基区间 J2=[13,192]。IA 2 递推中相应平移为 3·2^14=49152，而示例写成 2^14=16384，故两者产生不同的含端点整数区间。重新按递推逐级生成所有 127 个区间后仍得到同一不一致；不是端点、位序或退化参数造成，示例及…",
+          "boundary": "s=10 的展开 (01010)_2 按原文定义对应 i=1、λ=16；基区间 J2=[13,192]。IA 2 递推中相应平移为 3·2^14=49152，而示例写成 2^14=16384，故两者产生不同的含端点整数区间。重新按递推逐级生成所有 127 个区间后仍得到同一不一致；不是端点、位序或退化参数造成，示例及 Remark 2 的位移项漏乘因子 3，属于明显笔误。",
+          "counterexample": "t=8,s=10：原文示例公式给出 J10=[16397,16576]；按 IA 2 递推生成 J10=[49165,49344]。"
+        },
+        {
+          "label": "Theorem 5.2",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "t=1 (m=12,n=4097) 完整枚举所有奇数代表以确定前五名；t=2 (m=20) 与 t=3 (m=28) 检验公式所列五个值是否为陪集首领。先复现论文 n=9 陪集示例。",
+          "procedure": "先在小实例上枚举对象，再按原文群作用分轨；分别核对原始计数与等价类数。",
+          "boundary": "m=12 是第5节明确允许的最小 m，非退化且满足 m=8t+4≥12；枚举所有非零奇数 x∈[1,n−1]，逐个取完整 2-陪集的最小剩余类后排序，另外核对候选陪集轨道本身。第六位及以下不会影响第五大排名。该错差与原文 t=1 的 δ5=δ4−38 相比，实际第五值为 δ4−6，呈现明显的单项差值笔误；按修正 δ5 后其余候选次序成立。",
+          "counterexample": "t=1,m=12,n=4097：原文给出的前五值为 [723,717,693,691,653]；完整枚举的前五大首领为 [723,717,693,691,685]，故第五值不符。"
+        },
+        {
+          "label": "Theorem 5.4",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "t=1,m=12,n=4097；在 Theorem 5.4 的各个有效奇数 δ 区间中抽取20个 δ（67,69,123,133,135,155,163,165,189,197,199,221,223,225,227,655,687,689,691,725），分别用两种 defining set 计算维数。先复现论文 n=9 陪集示例。",
+          "procedure": "δ=655 为奇数，满足原文第5节 m、δ 条件，且按原文 δ5=653、δ4=691 确实落在 i=4 的声明区间。两种独立计数一致：一是直接构造并去重 Tδ，算 n−|Tδ|；二是枚举所有模 n 的 2-陪集，累加首领≥δ 的陪集大小并计入 C0。不是退化情形，也不存在端点或定义集含端点的歧义。错误随 Theor…",
+          "boundary": "δ=655 为奇数，满足原文第5节 m、δ 条件，且按原文 δ5=653、δ4=691 确实落在 i=4 的声明区间。两种独立计数一致：一是直接构造并去重 Tδ，算 n−|Tδ|；二是枚举所有模 n 的 2-陪集，累加首领≥δ 的陪集大小并计入 C0。不是退化情形，也不存在端点或定义集含端点的歧义。错误随 Theorem 5.2 的 t=1 错误 δ5 传播；把 δ5 改为实际第五大首领 685 后，该公式区间从 655 起的过宽声明消失，属于可定位的笔误传播。",
+          "counterexample": "t=1,m=12,n=4097,δ=655：论文分支给出维数 81，直接枚举得到 153。"
+        }
+      ]
+    },
+    {
+      "paper": "1803.09988",
+      "title": "Minimal Linear Codes over Finite Fields",
+      "topic": "code",
+      "keywords": [
+        "after",
+        "codes",
+        "fields",
+        "line",
+        "linear",
+        "lines",
+        "minimal"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/728",
+      "examples": [
+        {
+          "label": "Theorem 13",
+          "status": "pass",
+          "severity": "无",
+          "technique": "f=g_(m,k)，(m,k)∈{(5,2),(2,1),(3,1),(4,2)}；逐个枚举全部参数化码字，检查不同码字数 3^(m+1) 及与 Walsh 公式的重量多重集。先复现论文 Example 1。",
+          "procedure": "由生成矩阵枚举小码的不同码字，逐个计算重量；将频数表而非仅最小重量与公式比较。",
+          "boundary": "按论文的域 GF(3)^m、非零坐标集合及 Hamming 重量实现；所测 g_(m,k) 均满足 f(0)=0、非零且不是线性函数。论文 Example 1 的 (m,k)=(5,2) 重量分布先被精确复现。",
+          "counterexample": ""
+        },
+        {
+          "label": "Theorem 15",
+          "status": "pass",
+          "severity": "无",
+          "technique": "m=2,…,6，k=1,…,min(3,m)，共 14 组；按定义暴力枚举各代码的全部参数化码字，核对维数及重量分布，并合并相同重量的重数。",
+          "procedure": "由生成矩阵枚举小码的不同码字，逐个计算重量；将频数表而非仅最小重量与公式比较。",
+          "boundary": "按 S(m,k) 排除零向量、取重量至多 k 的非零向量；使用论文 q=3 的 Krawtchouk/Lloyd 公式，并以 Counter 汇总碰撞重量。含论文 Example 1 的 m=5,k=2 测试且成功复现。",
+          "counterexample": ""
+        },
+        {
+          "label": "Theorem 18",
+          "status": "pass",
+          "severity": "无",
+          "technique": "(m,k)∈{(5,2),(6,2),(7,3)}；均满足 m≥5、2≤k≤floor((m−1)/2)。枚举全部代码字，检查参数、重量比等价式及支撑集极小性。",
+          "procedure": "所有测试参数满足定理的全局范围；直接以代码定义构造码字，并按支撑包含关系检查极小码定义，非仅依赖待检验公式。先精确复现论文 Example 1。",
+          "boundary": "所有测试参数满足定理的全局范围；直接以代码定义构造码字，并按支撑包含关系检查极小码定义，非仅依赖待检验公式。先精确复现论文 Example 1。",
+          "counterexample": ""
+        },
+        {
+          "label": "Remark after Theorem 4.1 (line 708)",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "(m,k)=(5,2) 和 (7,2)；直接从代码定义遍历全部码字并统计不同非零重量，且先复现论文 Example 1。",
+          "procedure": "不是退化情形，m=7、k=2 满足 S(m,k) 的定义；按 GF(3)^m 全部非零坐标及论文函数 g_(m,k) 原定义实现。先复现论文 Example 1，得到 m=5,k=2 的五种非零重量；论文紧接着也说 m=7,k=2 有九种重量。因此这里将代码下标 (7,2) 改为 (5,2) 即一致，属于明显笔误，不…",
+          "boundary": "不是退化情形，m=7、k=2 满足 S(m,k) 的定义；按 GF(3)^m 全部非零坐标及论文函数 g_(m,k) 原定义实现。先复现论文 Example 1，得到 m=5,k=2 的五种非零重量；论文紧接着也说 m=7,k=2 有九种重量。因此这里将代码下标 (7,2) 改为 (5,2) 即一致，属于明显笔误，不是构造或主结论错误。",
+          "counterexample": "m=7,k=2：备注称 C_g(7,2) 为 five-weight；脚本直接枚举得到 9 种非零重量：98、1451、1454、1457、1458、1466、1472、1487、1517。"
+        },
+        {
+          "label": "Example 2 (lines 934-942)",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "(m,k)=(5,2) 先复现 Example 1；再对 Example 2 的 (m,k)=(7,2) 直接枚举全部 3^8 个参数化码字，计算重量分布并以支撑包含关系检查极小性。",
+          "procedure": "由生成矩阵枚举小码的不同码字，逐个计算重量；将频数表而非仅最小重量与公式比较。",
+          "boundary": "不是退化参数；直接枚举复现 Example 2 的参数 [2186,8,98]、列出的重量/重数及极小性。源码只有前三个中间项漏写变量 z（1344、1120、896 对应的项）；按明显的权重枚举排版笔误补上 z 后，数值完全一致，因此只报告笔误。",
+          "counterexample": "字面项 1344^{1451} 被写成常数幂；脚本实际枚举打印 coefficient=1344 at weight=1451，故该重量枚举式此项应为 1344 z^{1451}。脚本输出的其余系数/重量对也与直接枚举吻合。"
+        }
+      ]
+    },
+    {
+      "paper": "1910.12474",
+      "title": "Eigenvalues and triangles in graphs",
+      "topic": "graph",
+      "keywords": [
+        "ceil",
+        "condition",
+        "eigenvalues",
+        "equality",
+        "floor",
+        "graphs",
+        "iff",
+        "lines",
+        "n-1",
+        "printed",
+        "prop-2",
+        "triangles"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/799",
+      "examples": [
+        {
+          "label": "Proposition Prop-2 equality condition AS PRINTED (lines 674-680): equality iff (s,t)=(floor((n-1)/2),ceil((n-1)/2))",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "先复现论文证明中 n=6 的 S(K_{2,3})（与 S(K_{3,2}) 同谱）；再对 n=7,…,20 中所有满足整数条件 t≥s≥1、s+t=n−5 的 56 组参数枚举。",
+          "procedure": "从小实例直接构造矩阵，按原文重数和归一化约定核对特征多项式或谱。",
+          "boundary": "不是退化情形；n=7、s=t=1 满足命题全部条件。按原文定义构造的 S(K_{s+2,t+2}) 与目标图都是 S(K_{3,3})，谱半径数值相同，因此原文逐字印出的 iff 条件不成立。论文自身给出的 S(K_{2,3}) 情形及交换两部后的 S(K_{3,2}) 先行复现且谱半径相符。问题是明显的参数笔误：相等条件应作用于 (s+2,t+2) 两侧大小（等价地将印出的 s,t 各减 2）；按这一显然意图，等号断言成立，故分类为笔误而非实质性错误。脚本使用邻接矩阵直接构图，并用 Jacobi 对称矩阵对角化计算谱半径；测试 56 组有效参数。",
+          "counterexample": "n=7 s=1 t=1 printed_pair=(3,3) equality_holds=True lambda_subdivided=(3,3):2.903211925912 lambda_target=(3,3):2.903211925912"
+        }
+      ]
+    },
+    {
+      "paper": "2002.08322",
+      "title": "Improvements of Algebraic Attacks for solving the Rank Decoding and MinRank problems",
+      "topic": "code",
+      "keywords": [
+        "algebraic",
+        "attacks",
+        "decoding",
+        "improvements",
+        "minrank",
+        "problems",
+        "puncturing",
+        "rank",
+        "solving",
+        "参数",
+        "引言中",
+        "的定义"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/807",
+      "examples": [
+        {
+          "label": "引言中 puncturing 参数 p 的定义",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "先核对论文表 1 的 ROLLO-I-192 参数 (m,n,k,r)=(89,106,53,6)，表中 p=0；另用显式子集枚举核验 8 组小参数：(8,10,5,2)、(8,12,6,2)、(8,14,7,2)、(24,15,8,3)、(14,20,10,3)、(6,9,4,2)、(5,8,3,2)、(15,18,9,3)。",
+          "procedure": "反例非退化：k<n、1≤r≤m 且 n-k-1≥r；没有特征限制或遗漏的奇素数条件。严格按可用的 puncturing 维数限制读，正 p 候选集为空，原文范围没有纳入自然的 p=0；采用常见的 C(a,r)=0 (a<r) 读法则会选出使 punctured 码无效的 p=10。论文表 1 的 ROLLO-I-19…",
+          "boundary": "反例非退化：k<n、1≤r≤m 且 n-k-1≥r；没有特征限制或遗漏的奇素数条件。严格按可用的 puncturing 维数限制读，正 p 候选集为空，原文范围没有纳入自然的 p=0；采用常见的 C(a,r)=0 (a<r) 读法则会选出使 punctured 码无效的 p=10。论文表 1 的 ROLLO-I-192 实例本身列出 p=0，且第 4.2 节按“最大 p”叙述也可自然包含 0，故判定为定义范围/端点笔误，不是攻击复杂度或算法失效的反例。脚本以组合枚举复算 8 组小参数；论文没有给出该 p 公式的小参数示例。",
+          "counterexample": "(m,n,k,r)=(8,10,5,2)：p=0 时左侧 48、右侧 44；保持 punctured minor 系统维数可行的正 p 只有 1、2，其两侧分别为 24 与 35、8 与 27，均不满足，故原定义的正整数候选集为空。若按 C(a,r)=0 (a<r) 延拓至原文完整范围 i∈{1..n}，最大值反而为 p=10，此时 n-p=0<k+1=6，punctured 码维数已不可能保留。"
+        }
+      ]
+    },
+    {
+      "paper": "2006.14781",
+      "title": "The huge Package for High-dimensional Undirected Graph Estimation in R",
+      "topic": "graph",
+      "keywords": [
+        "estimation",
+        "graph",
+        "high-dimensional",
+        "huge",
+        "lossy",
+        "package",
+        "screening",
+        "undirected",
+        "的加速幅度"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/912",
+      "examples": [
+        {
+          "label": "Section 4（lossy screening 的加速幅度）",
+          "status": "pass",
+          "severity": "无",
+          "technique": "表1中 4 组 huge-Meinshausen-Bühlmann 匹配耗时：(d,n)=(1000,100),(2000,150),(3000,200),(4000,300)。",
+          "procedure": "直接以表1中未标 lossy 的 huge 耗时为基线，与同组 lossy 耗时比较；按加速率 (基线/加速后耗时−1) 及耗时减少率两种常见解释检查，均不与‘最高可达约500%’冲突。四组参数均为表中设置。",
+          "boundary": "直接以表1中未标 lossy 的 huge 耗时为基线，与同组 lossy 耗时比较；按加速率 (基线/加速后耗时−1) 及耗时减少率两种常见解释检查，均不与‘最高可达约500%’冲突。四组参数均为表中设置。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "2108.12627",
+      "title": "Generalized Huber Loss for Robust Learning and its Efficient Minimization for a Robust Statistics",
+      "topic": "alg",
+      "keywords": [
+        "efficient",
+        "generalized",
+        "huber",
+        "its",
+        "learning",
+        "loss",
+        "minimization",
+        "robust",
+        "statistics"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/893",
+      "examples": [
+        {
+          "label": "Remark 1",
+          "status": "pass",
+          "severity": "无",
+          "technique": "(a,b) ∈ {0.5,1,2}×{0,1,3,5}（12 组）；Example 4 的 a=1,b=0 在 5 个 x 值检查",
+          "procedure": "先复现论文 Example 4：a=1,b=0 时 LM(x)=log(2)+log(cosh(x))；并以中心差分独立检查一、二阶导数。参数均满足 a>0、b≥0；计算不涉及退化参数，未发现与合理记号读法有关的差异。",
+          "boundary": "先复现论文 Example 4：a=1,b=0 时 LM(x)=log(2)+log(cosh(x))；并以中心差分独立检查一、二阶导数。参数均满足 a>0、b≥0；计算不涉及退化参数，未发现与合理记号读法有关的差异。",
+          "counterexample": ""
+        },
+        {
+          "label": "Corollary 3",
+          "status": "pass",
+          "severity": "无",
+          "technique": "(a,b) ∈ {0.5,1,2}×{0,1,4,7}（12 组），每组 h ∈ {0.1,0.05,0.025}；另检查 Example 4",
+          "procedure": "按论文的 LM 定义直接计算，并以余项除以 h² 检查其趋于 0；所有 a>0、b≥0，包含凸性设定。论文 Example 4（a=1,b=0）的 log-cosh 形式也能复现。",
+          "boundary": "按论文的 LM 定义直接计算，并以余项除以 h² 检查其趋于 0；所有 a>0、b≥0，包含凸性设定。论文 Example 4（a=1,b=0）的 log-cosh 形式也能复现。",
+          "counterexample": ""
+        },
+        {
+          "label": "Remark 9",
+          "status": "pass",
+          "severity": "无",
+          "technique": "N ∈ {3,4,…,20}（18 组严格递增样本）；ε=0.03；a>0、b≥0，并包含论文 Example 4 的 a=1,b=0",
+          "procedure": "将 Algorithm 2 按原文区间更新和宽度阈值实现；独立用 100 次梯度二分求根作为极小值参考，再逐组比较与输出点的距离。样本数均为 3 至 20，样本非退化，参数满足严格凸设置；结果符合 ε 界。",
+          "boundary": "将 Algorithm 2 按原文区间更新和宽度阈值实现；独立用 100 次梯度二分求根作为极小值参考，再逐组比较与输出点的距离。样本数均为 3 至 20，样本非退化，参数满足严格凸设置；结果符合 ε 界。",
+          "counterexample": ""
+        }
+      ]
+    },
+    {
+      "paper": "2410.04216",
+      "title": "A class of ternary codes with few weights",
+      "topic": "code",
+      "keywords": [
+        "codes",
+        "few",
+        "ternary",
+        "weights"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/770",
+      "examples": [
+        {
+          "label": "Lemma 2.1 & Theorem 3.1.1(b)-(c)",
+          "status": "fail",
+          "severity": "实质性",
+          "technique": "GF(81), ℓ=5,m=1: (a,b)=(1,1),(2,3),(31,14),(8,32); Theorem 3.1.1(c) also checked at j=0.",
+          "procedure": "参数满足3为模10的原根条件；b非零，x枚举遍历整个F_81^*，S_10也按定义逐项计算。χ在论文中已固定为正号规范加性特征，改选ζ不能修复Lemma 2.1的差异。不是零元或退化情形。",
+          "boundary": "参数满足3为模10的原根条件；b非零，x枚举遍历整个F_81^*，S_10也按定义逐项计算。χ在论文中已固定为正号规范加性特征，改选ζ不能修复Lemma 2.1的差异。不是零元或退化情形。",
+          "counterexample": "q=81, ℓ=5,m=1,a=b=1: direct sum S(1,1)=(0.5000000000000003-7.794228634059946j), while Lemma 2.1 gives (0.5+7.794228634059947j); the script directly obtains S_10(1)=(-5+0j). Theorem 3.1.1(c) at j=0 gives the same incorrect value (0.5+7.794228634059947j)."
+        },
+        {
+          "label": "Corollary 3.2",
+          "status": "fail",
+          "severity": "实质性",
+          "technique": "GF(81), ℓ=5,m=1: symmetry exhaustively checked for all α∈{0,1,2} and β∈F_81; table checked at α=1, β=1, j_β=0.",
+          "procedure": "α与β均非零；j_β=0落入该分支的明示条件。w按论文式(3.12)直接由两项指数和计算，结果为实数−14；不是ζ取值方向造成的差异。",
+          "boundary": "α与β均非零；j_β=0落入该分支的明示条件。w按论文式(3.12)直接由两项指数和计算，结果为实数−14；不是ζ取值方向造成的差异。",
+          "counterexample": "q=81, ℓ=5,m=1, α=1, β=1, j_β=0: direct definition gives w(α,β)=(-13.999999999999996+4.440892098500626e-16j), while the applicable printed formula gives 11.0."
+        },
+        {
+          "label": "Proposition 4.1",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "GF(729), ℓ=7,m=1, α=0，j_β∈{0,7,8}；均直接计数A_2^⊥。",
+          "procedure": "β非零且D非空；脚本按Proposition证明中A_2^⊥=# {(d,d')∈D²:d+d'=0}逐元素计数。公式按LaTeX原文逐字解释会给负数，不存在将其读成合法码字数量的另一种解释；该项明显是公式排印错误。",
+          "boundary": "β非零且D非空；脚本按Proposition证明中A_2^⊥=# {(d,d')∈D²:d+d'=0}逐元素计数。公式按LaTeX原文逐字解释会给负数，不存在将其读成合法码字数量的另一种解释；该项明显是公式排印错误。",
+          "counterexample": "q=729, ℓ=7,m=1, α=0, j_β=7: direct ordered antipodal-pair count A_2^⊥=50; the literal printed expression is −738/7."
+        },
+        {
+          "label": "Theorem 4.2(a)(ii)",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "GF(729), ℓ=7,m=1, β=0, α∈{1,2}; defining-set codewords enumerated for every γ∈F_729^*.",
+          "procedure": "所有参数满足原始根条件；α非零、β=0是该子结论指定情形。定义集按x∈F_q^*枚举，直方图穷举全部非零γ；原文两个频数之和为1456，与枚举的728个非零输入码字数不符。分母漏掉因子2属于明显笔误。",
+          "boundary": "所有参数满足原始根条件；α非零、β=0是该子结论指定情形。定义集按x∈F_q^*枚举，直方图穷举全部非零γ；原文两个频数之和为1456，与枚举的728个非零输入码字数不符。分母漏掉因子2属于明显笔误。",
+          "counterexample": "q=729, ℓ=7,m=1, α=1, β=0: direct nonzero weight histogram is [(198,312),(216,416)], while the printed formulas give [(198,624),(216,832)]."
+        },
+        {
+          "label": "Theorem 4.2(b) & (c)",
+          "status": "fail",
+          "severity": "实质性",
+          "technique": "GF(729), ℓ=7,m=1: (b) at α=0,j_β∈{7,8}; (c) at j_β=7,α∈{1,2}.",
+          "procedure": "两种情况均满足原文条件，β非零且对应索引落在指定类别。脚本直接遍历F_729^*构造D并穷举所有γ的重量；长度和权数均按原文定义，非整数公式以及与整数频数不符不能由边界约定解释。",
+          "boundary": "两种情况均满足原文条件，β非零且对应索引落在指定类别。脚本直接遍历F_729^*构造D并穷举所有γ的重量；长度和权数均按原文定义，非整数公式以及与整数频数不符不能由边界约定解释。",
+          "counterexample": "(b)(i): q=729,ℓ=7,m=1,α=0,j_β=7 gives actual length 266 but formula 1858/7. (c)(i): under q=729,ℓ=7,m=1,α=1,j_β=7, the actual frequency for w_4=144 is 132 but the printed A_{w_4} is 6474/49."
+        },
+        {
+          "label": "Theorem 5.1 & Corollary 5.2",
+          "status": "fail",
+          "severity": "实质性",
+          "technique": "ℓ=7,m=1,q=729, α=β=0: 完整枚举D及其F_3线性张成；并显式构造同参数的距离至少3码。",
+          "procedure": "所用情形避开论文指出的空集例外；D有104个非零元素且张成维数为6。竞争码的校验矩阵有6个线性独立行，104列非零且两两不成比例，因此其零空间维数为98且不存在重量1或2码字。",
+          "boundary": "所用情形避开论文指出的空集例外；D有104个非零元素且张成维数为6。竞争码的校验矩阵有6个线性独立行，104列非零且两两不成比例，因此其零空间维数为98且不存在重量1或2码字。",
+          "counterexample": "ℓ=7,m=1,q=729,α=β=0: 脚本得到n=104、span rank=6、dual k=98、weight-2 dual words=104；另构造出[104,98,d≥3]三元线性码，故该[104,98,2]对偶码不最优。"
+        }
+      ]
+    },
+    {
+      "paper": "2511.01306",
+      "title": "On the Ding and Helleseth's 9th open problem about optimal ternary cyclic codes",
+      "topic": "code",
+      "keywords": [
+        "about",
+        "codes",
+        "cyclic",
+        "ding",
+        "helleseth",
+        "open",
+        "optimal",
+        "problem",
+        "ternary"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/763",
+      "examples": [
+        {
+          "label": "Example 3.1",
+          "status": "fail",
+          "severity": "轻微",
+          "technique": "固定 m=5（满足第3节 m≥5 为素数），穷举 h∈{0,1,2,3,4} 的定义指数；指定例为 h=4、e=122。",
+          "procedure": "不是退化情形，且满足 p=3、m=5 为素数且 m≥5、h=m-1 的原文条件。代码直接实现原方程，并在由 x^5+2x+1 构造的 F_3[x]/(x^5+2x+1) 中逐一测试全部元素；模多项式经脚本试除验证不可约。论文列出的因子都平方，若将根按代数重数计，总数确为 122；但有限域方程的解通常按不同元素计数，因…",
+          "boundary": "不是退化情形，且满足 p=3、m=5 为素数且 m≥5、h=m-1 的原文条件。代码直接实现原方程，并在由 x^5+2x+1 构造的 F_3[x]/(x^5+2x+1) 中逐一测试全部元素；模多项式经脚本试除验证不可约。论文列出的因子都平方，若将根按代数重数计，总数确为 122；但有限域方程的解通常按不同元素计数，因此这是一处轻微的计数表述错误。该例 Q2 不成立的结论仍然成立，因为 61>1。",
+          "counterexample": "m=5,h=4,e=122：论文写 122 个解；脚本在 F_(3^5) 全部元素上直接枚举得到 61 个不同解。脚本同时打印平方因子的重数总和为 122。"
+        },
+        {
+          "label": "Example 3.2",
+          "status": "fail",
+          "severity": "轻微",
+          "technique": "固定 m=7（满足第3节 m≥5 为素数），穷举 h∈{0,1,2,3,4,5,6} 的定义指数；指定例为 h=6、e=1094。",
+          "procedure": "不是退化情形，且满足 p=3、m=7 为素数且 m≥5、h=m-1 的原文条件。代码直接实现原方程，并在由 x^7+x^2+2 构造的 F_3[x]/(x^7+x^2+2) 中逐一测试全部元素；模多项式经脚本试除验证不可约。论文列出的因子都平方，若将根按代数重数计，总数确为 1094；但有限域方程的解通常按不同元素计…",
+          "boundary": "不是退化情形，且满足 p=3、m=7 为素数且 m≥5、h=m-1 的原文条件。代码直接实现原方程，并在由 x^7+x^2+2 构造的 F_3[x]/(x^7+x^2+2) 中逐一测试全部元素；模多项式经脚本试除验证不可约。论文列出的因子都平方，若将根按代数重数计，总数确为 1094；但有限域方程的解通常按不同元素计数，因此这是一处轻微的计数表述错误。该例 Q2 不成立的结论仍然成立，因为 547>1。",
+          "counterexample": "m=7,h=6,e=1094：论文写 1094 个解；脚本在 F_(3^7) 全部元素上直接枚举得到 547 个不同解。脚本同时打印平方因子的重数总和为 1094。"
+        }
+      ]
+    },
+    {
+      "paper": "2604.25725",
+      "title": "What is The Probability That A Random Graph With A Given Degree Sequence is Connected?",
+      "topic": "seq",
+      "keywords": [
+        "components",
+        "connected",
+        "degree",
+        "edge",
+        "expectation",
+        "given",
+        "graph",
+        "probability",
+        "random",
+        "sequence",
+        "that",
+        "what"
+      ],
+      "source": "https://github.com/lizaixi01/paper-audit-desk/issues/755",
+      "examples": [
+        {
+          "label": "Section 1.1, expectation of edge components",
+          "status": "fail",
+          "severity": "笔误",
+          "technique": "论文引言给出的星形度序列，n ∈ {4,5,6,7}，D=(1,...,1,n−1)；共完全枚举 4 个合法实例。",
+          "procedure": "这不是退化实例：度序列可由四阶星图实现且没有孤立点；m 按文中定义是边数，配置模型匹配的是 2m 个半边。公式明确讨论未条件化的配置模型，不能套用简单图 G(D) 的条件分布。逐个枚举所有标号半边完美匹配，并对每个匹配独立计数度为 1 的顶点间配对，输出与按每一对特定叶顶点的配对概率 1/(2m−1) 推得的结果一致…",
+          "boundary": "这不是退化实例：度序列可由四阶星图实现且没有孤立点；m 按文中定义是边数，配置模型匹配的是 2m 个半边。公式明确讨论未条件化的配置模型，不能套用简单图 G(D) 的条件分布。逐个枚举所有标号半边完美匹配，并对每个匹配独立计数度为 1 的顶点间配对，输出与按每一对特定叶顶点的配对概率 1/(2m−1) 推得的结果一致。失败仅在这句引言中的分母；按明显的分母笔误（应为 2m−1）修正后成立，未发现其使主定理失效的迹象。",
+          "counterexample": "第一个反例为 n=4、D=(1,1,1,3)、m=3：穷举 15 个配置模型完美匹配得到期望 3/5，论文公式给出 3/2。"
+        }
+      ]
+    }
+  ]
+}
